@@ -127,8 +127,3 @@ Aplikasi dapat diakses di:
 - **Halaman Admin:** `http://localhost:8000/admin` *(login menggunakan email/password admin hasil seeding)*
 
 ---
-
-## 🛡️ Lisensi & Hak Cipta
-
-Aplikasi ini dikembangkan secara khusus untuk **Pusat Kaoskaki SDM & NGR Tangerang**. 
-Segala bentuk modifikasi atau penggunaan ulang kode tunduk pada persetujuan pengembang.
