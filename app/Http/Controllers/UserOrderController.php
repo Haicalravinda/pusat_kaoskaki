@@ -1,0 +1,88 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Models\Order;
+
+class UserOrderController extends Controller
+{
+    /**
+     * Halaman daftar pesanan user yang login.
+     */
+    public function index()
+    {
+        $orders = Order::where('user_id', Auth::id())
+            ->with('items.product')
+            ->latest()
+            ->get();
+
+        return view('pages.my-orders', compact('orders'));
+    }
+
+    /**
+     * Detail satu pesanan.
+     */
+    public function show(Order $order)
+    {
+        // Pastikan pesanan milik user yang login
+        abort_if($order->user_id !== Auth::id(), 403);
+
+        $order->load('items.product');
+        return view('pages.order-detail', compact('order'));
+    }
+
+    /**
+     * Ambil notifikasi user (untuk navbar bell icon) — JSON response.
+     */
+    public function getNotifications()
+    {
+        $user = Auth::user();
+
+        $notifications = $user->notifications()
+            ->latest()
+            ->take(15)
+            ->get()
+            ->map(function ($notif) {
+                $data = $notif->data;
+                return [
+                    'id'         => $notif->id,
+                    'title'      => $data['title']   ?? 'Notifikasi',
+                    'message'    => $data['message']  ?? '',
+                    'status'     => $data['status']   ?? '',
+                    'order_id'   => $data['order_id'] ?? null,
+                    'read'       => !is_null($notif->read_at),
+                    'created_at' => $notif->created_at->diffForHumans(),
+                ];
+            });
+
+        $unreadCount = $user->unreadNotifications()->count();
+
+        return response()->json([
+            'notifications' => $notifications,
+            'unread_count'  => $unreadCount,
+        ]);
+    }
+
+    /**
+     * Tandai semua notifikasi sebagai sudah dibaca.
+     */
+    public function markAllRead()
+    {
+        Auth::user()->unreadNotifications->markAsRead();
+        return response()->json(['success' => true]);
+    }
+
+    /**
+     * Tandai satu notifikasi sebagai sudah dibaca.
+     */
+    public function markRead($id)
+    {
+        $notif = Auth::user()->notifications()->find($id);
+        if ($notif) {
+            $notif->markAsRead();
+        }
+        return response()->json(['success' => true]);
+    }
+}
