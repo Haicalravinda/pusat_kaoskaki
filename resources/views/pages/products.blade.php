@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Produk | SDM & NGR Pusat Kaos Kaki')
+@section('title', 'Produk | SDM Pusat Kaos Kaki')
 
 @push('styles')
     @vite(['resources/css/pages/products.css'])

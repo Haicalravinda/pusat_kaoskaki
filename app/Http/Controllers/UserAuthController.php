@@ -49,8 +49,8 @@ class UserAuthController extends Controller
 
             $request->session()->regenerate();
 
-            // Redirect to intended URL or home
-            return redirect()->intended(route('home'))->with('success', 'Selamat datang kembali, ' . $user->name . '! 👋');
+            // Redirect to home
+            return redirect()->route('home')->with('success', 'Selamat datang kembali, ' . $user->name . '! 👋');
         }
 
         return back()->withErrors([

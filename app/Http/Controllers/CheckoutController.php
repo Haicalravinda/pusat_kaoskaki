@@ -24,6 +24,14 @@ class CheckoutController extends Controller
         ]);
 
         $product = Product::findOrFail($request->product_id);
+
+        if ($product->stock < $request->quantity) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Maaf, stok produk ini tidak mencukupi. Sisa stok: ' . $product->stock . ' ' . $product->stock_unit
+            ], 422);
+        }
+
         $totalPrice = $product->price * $request->quantity;
 
         // Assign to the first available branch or default
@@ -80,7 +88,7 @@ class CheckoutController extends Controller
             try {
                 $payload = [
                     'transaction_details' => [
-                        'order_id' => 'SDMNGR-' . $order->id . '-' . time(),
+                        'order_id' => 'SDM-' . $order->id . '-' . time(),
                         'gross_amount' => (int) $totalPrice,
                     ],
                     'item_details' => [
@@ -181,7 +189,7 @@ class CheckoutController extends Controller
             return response()->json(['message' => 'Invalid signature'], 403);
         }
         
-        // SDMNGR-{order_id}-{timestamp}
+        // SDM-{order_id}-{timestamp}
         $parts = explode('-', $orderIdRaw);
         $realOrderId = $parts[1] ?? null;
         

@@ -25,7 +25,7 @@ class RecentOrdersWidget extends BaseWidget
             ->columns([
                 Tables\Columns\TextColumn::make('id')
                     ->label('No. Order')
-                    ->formatStateUsing(fn ($state) => 'SDMNGR-' . $state)
+                    ->formatStateUsing(fn ($state) => 'SDM-' . $state)
                     ->fontFamily('mono')
                     ->weight('bold')
                     ->color('primary')

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Kontak Hubungi Kami | SDM & NGR')
+@section('title', 'Kontak Hubungi Kami | SDM Pusat Kaos Kaki')
 
 @push('styles')
     @vite(['resources/css/pages/contact.css'])

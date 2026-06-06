@@ -1,86 +1,107 @@
 <x-filament-widgets::widget>
-    <div class="relative overflow-hidden sdm-dark-banner bg-[#0A1128] rounded-3xl shadow-[0_20px_50px_rgba(10,_17,_40,_0.5)] border border-white/10 group transition-all duration-700 hover:shadow-[0_20px_60px_rgba(25,_118,_210,_0.4)]">
-        <!-- Animated Background Gradients -->
-        <div class="absolute inset-0 z-0">
-            <div class="absolute top-[-20%] left-[-10%] w-[50%] h-[150%] bg-gradient-to-r from-[#1976D2]/40 to-transparent blur-3xl rounded-full rotate-12 transform group-hover:rotate-45 transition-transform duration-1000 ease-in-out"></div>
-            <div class="absolute bottom-[-20%] right-[-10%] w-[50%] h-[150%] bg-gradient-to-l from-[#00C9FF]/30 to-transparent blur-3xl rounded-full -rotate-12 transform group-hover:-rotate-45 transition-transform duration-1000 ease-in-out"></div>
+    <div class="sdm-dark-banner" style="position:relative; overflow:hidden; border-radius:1.75rem; background:linear-gradient(135deg, #070B19 0%, #101B37 50%, #070B19 100%); border:1px solid rgba(0,201,255,0.15); box-shadow:0 25px 60px rgba(7,11,25,0.4);">
+        {{-- Animated Ambient Background Light --}}
+        <div style="position:absolute; inset:0; z-index:0;">
+            <div style="position:absolute; top:-40%; left:-10%; width:70%; height:220%; background:linear-gradient(to right, rgba(25,118,210,0.18), transparent); filter:blur(80px); border-radius:50%; transform:rotate(15deg);"></div>
+            <div style="position:absolute; bottom:-40%; right:-10%; width:60%; height:200%; background:linear-gradient(to left, rgba(0,201,255,0.12), transparent); filter:blur(80px); border-radius:50%; transform:rotate(-15deg);"></div>
         </div>
-        
-        <!-- Subtle Pattern Overlay -->
-        <div class="absolute inset-0 z-0 opacity-[0.03] bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=')]"></div>
-        
-        <div class="relative flex flex-col md:flex-row items-center p-8 md:p-14 gap-10 z-10">
-            <!-- Text Content -->
-            <div class="flex-1 text-center md:text-left">
-                <!-- Status Badge -->
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl mb-6 shadow-inner transition-transform hover:scale-105">
-                    <span class="relative flex h-2.5 w-2.5">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.8)]"></span>
+        {{-- Pattern --}}
+        <div style="position:absolute; inset:0; z-index:0; opacity:0.03; background-image:url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=');"></div>
+
+        <div style="position:relative; z-index:10; padding:3rem 3.5rem; display:flex; flex-direction:row; justify-content:space-between; align-items:center; gap:2.5rem;">
+            {{-- Left Side: Text and Grid Stats --}}
+            <div style="flex:1;">
+                {{-- Status Badge --}}
+                <div style="display:inline-flex; align-items:center; gap:0.6rem; padding:0.5rem 1.25rem; border-radius:9999px; background:rgba(0,201,255,0.1); border:1px solid rgba(0,201,255,0.2); margin-bottom:2rem;">
+                    <span style="position:relative; display:inline-flex; width:0.55rem; height:0.55rem;">
+                        <span style="position:absolute; display:inline-flex; width:100%; height:100%; border-radius:9999px; background:#00C9FF; opacity:0.75; animation:ping 1.2s cubic-bezier(0,0,0.2,1) infinite;"></span>
+                        <span style="position:relative; display:inline-flex; border-radius:9999px; width:0.55rem; height:0.55rem; background:#00C9FF;"></span>
                     </span>
-                    <span class="text-[11px] font-black uppercase tracking-[0.25em] text-blue-100/90">SDM & NGR • Sistem Manajemen Terpadu</span>
+                    <span style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.22em; color:rgba(147,197,253,0.95);">SDM Pusat Kaos Kaki • Sistem Manajemen Terpadu</span>
                 </div>
-                
-                <!-- Main Heading -->
-                <h1 class="text-4xl md:text-5xl font-black text-white leading-tight mb-5 tracking-tight drop-shadow-lg">
-                    Selamat Datang,<br/> 
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00C9FF] to-[#92FE9D] animate-gradient-x">Tim Administrator</span> 👋
-                </h1>
-                
-                <p class="text-blue-100/70 text-sm md:text-base font-light leading-relaxed max-w-xl mb-8">
-                    Pantau kinerja bisnis Anda hari ini. Kelola inventaris, kelola pengiriman, dan pastikan kepuasan setiap pelanggan setia SDM & NGR.
-                </p>
 
-                <!-- Stats Grid -->
-                <div class="flex flex-wrap gap-4 justify-center md:justify-start">
-                    <div class="group/stat px-6 py-4 bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl backdrop-blur-xl hover:bg-white/20 transition-all duration-300">
-                        <div class="flex items-center gap-3 mb-2">
-                            <div class="p-2 bg-blue-500/20 rounded-lg text-blue-400 group-hover/stat:bg-blue-500 group-hover/stat:text-white transition-colors">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                {{-- Heading --}}
+                <div style="margin-bottom:2.5rem;">
+                    <h1 style="font-size:2.5rem; font-weight:900; color:#ffffff; line-height:1.25; margin:0 0 0.75rem 0; letter-spacing:-0.03em;">
+                        Selamat Datang, <span style="color:#00C9FF; background: linear-gradient(to right, #00C9FF, #92FE9D); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Tim Administrator</span> 👋
+                    </h1>
+                    <p style="color:#94A3B8; font-size:0.95rem; font-weight:300; line-height:1.7; max-width:700px; margin:0;">
+                        Pantau kinerja bisnis Anda hari ini. Kelola inventaris, kelola pengiriman, dan pastikan kepuasan setiap pelanggan setia SDM Pusat Kaos Kaki.
+                    </p>
+                </div>
+
+                {{-- Stats Grid --}}
+                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1.25rem;">
+                    {{-- Total Produk --}}
+                    <div style="padding:1.25rem 1.5rem; background:linear-gradient(135deg, rgba(25,118,210,0.15), rgba(25,118,210,0.05)); border:1px solid rgba(25,118,210,0.2); border-radius:1.25rem; display:flex; flex-direction:column; justify-content:center;">
+                        <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+                            <div style="padding:0.35rem; background:rgba(25,118,210,0.2); border-radius:0.5rem; display:flex; align-items:center; justify-content:center; color:#60a5fa;">
+                                <svg style="width:1rem; height:1rem;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                             </div>
-                            <p class="text-[10px] text-blue-200 uppercase tracking-widest font-bold">Total Produk</p>
+                            <span style="font-size:0.65rem; color:#93c5fd; text-transform:uppercase; letter-spacing:0.12em; font-weight:700;">Total Produk</span>
                         </div>
-                        <p class="text-3xl font-black text-white ml-1">{{ \App\Models\Product::count() }}</p>
+                        <p style="font-size:1.75rem; font-weight:900; color:#ffffff; margin:0; line-height:1.2;">{{ \App\Models\Product::count() }}</p>
                     </div>
 
-                    <div class="group/stat px-6 py-4 bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl backdrop-blur-xl hover:bg-white/20 transition-all duration-300">
-                        <div class="flex items-center gap-3 mb-2">
-                            <div class="p-2 bg-purple-500/20 rounded-lg text-purple-400 group-hover/stat:bg-purple-500 group-hover/stat:text-white transition-colors">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+                    {{-- Kategori --}}
+                    <div style="padding:1.25rem 1.5rem; background:linear-gradient(135deg, rgba(139,92,246,0.15), rgba(139,92,246,0.05)); border:1px solid rgba(139,92,246,0.2); border-radius:1.25rem; display:flex; flex-direction:column; justify-content:center;">
+                        <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+                            <div style="padding:0.35rem; background:rgba(139,92,246,0.2); border-radius:0.5rem; display:flex; align-items:center; justify-content:center; color:#c4b5fd;">
+                                <svg style="width:1rem; height:1rem;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
                             </div>
-                            <p class="text-[10px] text-purple-200 uppercase tracking-widest font-bold">Kategori</p>
+                            <span style="font-size:0.65rem; color:#ddd6fe; text-transform:uppercase; letter-spacing:0.12em; font-weight:700;">Kategori</span>
                         </div>
-                        <p class="text-3xl font-black text-white ml-1">{{ \App\Models\Category::count() }}</p>
+                        <p style="font-size:1.75rem; font-weight:900; color:#ffffff; margin:0; line-height:1.2;">{{ \App\Models\Category::count() }}</p>
                     </div>
 
-                    <div class="group/stat px-6 py-4 bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-2xl backdrop-blur-xl hover:bg-white/20 transition-all duration-300">
-                        <div class="flex items-center gap-3 mb-2">
-                            <div class="p-2 bg-emerald-500/20 rounded-lg text-emerald-400 group-hover/stat:bg-emerald-500 group-hover/stat:text-white transition-colors">
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    {{-- Pesanan Aktif --}}
+                    <div style="padding:1.25rem 1.5rem; background:linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.05)); border:1px solid rgba(16,185,129,0.2); border-radius:1.25rem; display:flex; flex-direction:column; justify-content:center;">
+                        <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+                            <div style="padding:0.35rem; background:rgba(16,185,129,0.2); border-radius:0.5rem; display:flex; align-items:center; justify-content:center; color:#34d399;">
+                                <svg style="width:1rem; height:1rem;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                             </div>
-                            <p class="text-[10px] text-emerald-200 uppercase tracking-widest font-bold">Pesanan Aktif</p>
+                            <span style="font-size:0.65rem; color:#a7f3d0; text-transform:uppercase; letter-spacing:0.12em; font-weight:700;">Pesanan Aktif</span>
                         </div>
-                        <p class="text-3xl font-black text-white ml-1">{{ \App\Models\Order::whereNotIn('status', ['completed', 'cancelled'])->count() }}</p>
+                        <p style="font-size:1.75rem; font-weight:900; color:#ffffff; margin:0; line-height:1.2;">{{ \App\Models\Order::whereNotIn('status', ['completed', 'cancelled'])->count() }}</p>
                     </div>
                 </div>
             </div>
 
-            <!-- Visual Decor (Right Side Logo/Avatar) -->
-            <div class="hidden lg:flex w-1/3 justify-center items-center">
-                <div class="relative w-48 h-48 group-hover:scale-105 transition-transform duration-700">
-                    <!-- Outer glowing ring -->
-                    <div class="absolute inset-0 bg-gradient-to-tr from-[#00C9FF] to-[#92FE9D] rounded-full blur-2xl opacity-40 group-hover:opacity-70 transition-opacity duration-700 animate-pulse"></div>
-                    <!-- Inner glass circle -->
-                    <div class="absolute inset-2 bg-white/10 backdrop-blur-xl border border-white/20 rounded-[2rem] shadow-2xl flex items-center justify-center transform rotate-3 hover:rotate-0 transition-transform duration-500">
-                        @if(file_exists(public_path('images/logo_sdm_ngr.png')))
-                            <img src="{{ asset('images/logo_sdm_ngr.png') }}" class="w-28 h-28 object-contain rounded-xl drop-shadow-xl" alt="SDM & NGR Logo">
-                        @else
-                            <!-- Fallback Icon if logo missing -->
-                            <svg class="w-24 h-24 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-                        @endif
-                    </div>
+            {{-- Right Side: Beautiful Logo/Branding Avatar --}}
+            <div class="hidden-mobile" style="display:flex; justify-content:center; align-items:center; width:220px; height:220px; position:relative;">
+                {{-- Glow --}}
+                <div style="position:absolute; inset:0; background:radial-gradient(circle, rgba(0,201,255,0.3) 0%, transparent 70%); filter:blur(20px); animation:pulse 3s infinite;"></div>
+                {{-- Glass circle --}}
+                <div style="position:relative; width:170px; height:170px; background:rgba(255,255,255,0.06); backdrop-filter:blur(15px); border:1px solid rgba(255,255,255,0.15); border-radius:2.25rem; box-shadow:0 20px 40px rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center; transform:rotate(4deg);">
+                    @if(file_exists(public_path('images/logo_sdm.png')))
+                        <img src="{{ asset('images/logo_sdm.png') }}" style="width:110px; height:110px; object-fit:contain; filter:drop-shadow(0 10px 15px rgba(0,0,0,0.5));" alt="Logo">
+                    @else
+                        <svg style="width:70px; height:70px; color:rgba(255,255,255,0.85);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                    @endif
                 </div>
             </div>
         </div>
     </div>
+
+    <style>
+        @keyframes ping {
+            75%, 100% { transform: scale(2.2); opacity: 0; }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+        @media (max-width: 1024px) {
+            .sdm-dark-banner div[style*="grid-template-columns:repeat(3"] {
+                grid-template-columns: 1fr !important;
+            }
+            .hidden-mobile {
+                display: none !important;
+            }
+            .sdm-dark-banner div[style*="display:flex; flex-direction:row"] {
+                flex-direction: column !important;
+                padding: 2rem !important;
+            }
+        }
+    </style>
 </x-filament-widgets::widget>

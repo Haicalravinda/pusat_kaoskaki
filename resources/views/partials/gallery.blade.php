@@ -10,7 +10,7 @@
                 GALERI <span class="text-blue-brand">TOKO KAMI</span>
             </h2>
             <p class="text-sm md:text-base text-slate-500 font-light max-w-xl mx-auto leading-relaxed">
-                Suasana gudang pusat, rak display produk, dan penampakan depan toko grosir kaos kaki SDM & NGR.
+                Suasana gudang pusat, rak display produk, dan penampakan depan toko grosir kaos kaki SDM Pusat Kaos Kaki.
             </p>
         </div>
         
@@ -18,7 +18,7 @@
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
             <!-- Large Image (Front Store) -->
             <div class="col-span-2 row-span-2 rounded-3xl overflow-hidden reveal-up group relative shadow-md border-[3px] border-white hover:shadow-xl transition-all duration-500">
-                <img src="{{ asset('images/halaman_Depan.png') }}" width="600" height="450" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="SDM & NGR Storefront">
+                <img src="{{ asset('images/halaman_Depan.png') }}" width="600" height="450" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="SDM Pusat Kaos Kaki Storefront">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500"></div>
                 <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
                     <span class="text-[8px] font-bold uppercase tracking-wider bg-accent text-white px-2 py-0.5 rounded-md inline-block mb-2">Tampak Depan</span>
@@ -47,7 +47,7 @@
             </div>
             
             <div class="col-span-2 aspect-[2/1] rounded-3xl overflow-hidden reveal-up group relative shadow-md border-[3px] border-white hover:shadow-xl transition-all duration-500" style="animation-delay: 0.15s">
-                <img src="{{ asset('images/dalam3.png') }}" width="600" height="300" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Display Kaos Kaki SDM NGR">
+                <img src="{{ asset('images/dalam3.png') }}" width="600" height="300" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Display Kaos Kaki SDM Pusat Kaos Kaki">
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-500"></div>
                 <div class="absolute bottom-0 left-0 right-0 p-5">
                     <span class="text-[8px] font-bold uppercase tracking-wider bg-emerald-600 text-white px-2 py-0.5 rounded-md inline-block mb-1.5">Koleksi</span>

@@ -8,7 +8,7 @@
             <div class="space-y-3">
                 <span class="inline-block section-label text-[10px] md:text-xs tracking-[0.25em] text-accent font-extrabold bg-accent/5 px-3 py-1.5 rounded-full">Hubungi Kami</span>
                 <h2 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-slate-800 tracking-tight uppercase font-display leading-tight">
-                    SDM & NGR <br><span class="text-blue-brand">Pusat Kaos Kaki</span>
+                    SDM Pusat Kaos Kaki <br><span class="text-blue-brand">Pusat Kaos Kaki</span>
                 </h2>
             </div>
             

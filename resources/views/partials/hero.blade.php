@@ -2,7 +2,7 @@
 <section class="relative min-h-[90vh] flex items-center overflow-hidden pt-28 pb-20 bg-slate-950">
     <!-- Background Image with Double Overlay for Perfect Text Contrast -->
     <div class="absolute inset-0 z-0">
-        <img src="{{ asset('images/landing_socks_banner.png') }}" class="w-full h-full object-cover opacity-25 scale-100" alt="SDM & NGR Premium Socks Background">
+        <img src="{{ asset('images/landing_socks_banner.png') }}" class="w-full h-full object-cover opacity-25 scale-100" alt="SDM Pusat Kaos Kaki Premium Socks Background">
         <!-- Bright primary-tinted dark gradient for maximum professionalism and text visibility -->
         <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/40"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/20"></div>
@@ -26,7 +26,7 @@
             <!-- Standard, Clean & Professional Typography -->
             <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight tracking-tight stagger-text font-display">
                 Pusat <span class="text-blue-500">Kaos Kaki</span><br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00C9FF] to-white font-extrabold uppercase text-3xl sm:text-4xl md:text-5xl">SDM & NGR Tangerang</span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00C9FF] to-white font-extrabold uppercase text-3xl sm:text-4xl md:text-5xl">SDM Pusat Kaos Kaki</span>
             </h1>
             
             <p class="text-xs sm:text-sm md:text-base text-slate-300 font-light leading-relaxed max-w-xl reveal-up">
@@ -68,7 +68,7 @@
             <div class="absolute -inset-4 bg-blue-500/15 rounded-[3.5rem] blur-2xl"></div>
             
             <div class="relative rounded-[2.5rem] border border-white/10 overflow-hidden shadow-2xl bg-slate-900/60 p-2 hover:scale-102 transition-transform duration-500">
-                <img src="{{ asset('images/socks_showcase_square.png') }}" class="w-full aspect-square rounded-[2rem] object-cover shadow-lg" alt="SDM & NGR Premium Showcase">
+                <img src="{{ asset('images/socks_showcase_square.png') }}" class="w-full aspect-square rounded-[2rem] object-cover shadow-lg" alt="SDM Pusat Kaos Kaki Premium Showcase">
             </div>
         </div>
     </div>

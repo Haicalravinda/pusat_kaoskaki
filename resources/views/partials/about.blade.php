@@ -17,7 +17,7 @@
                 
                 <div class="space-y-4 text-slate-500 text-sm md:text-base font-light leading-relaxed max-w-xl mx-auto lg:mx-0">
                     <p>
-                        <strong class="font-semibold text-slate-700">SDM & NGR Pusat Kaos Kaki</strong> adalah produsen dan distributor utama produk kaos kaki berkualitas tinggi dengan teknologi rajut terkomputerisasi (<em class="italic">Computerized Design</em>). 
+                        <strong class="font-semibold text-slate-700">SDM Pusat Kaos Kaki</strong> adalah produsen dan distributor utama produk kaos kaki berkualitas tinggi dengan teknologi rajut terkomputerisasi (<em class="italic">Computerized Design</em>). 
                     </p>
                     <p>
                         Berpusat di <strong class="font-semibold text-slate-700">Perum Taman Walet, Sindangsari, Pasar Kemis, Tangerang, Banten</strong>. Kami siap menyuplai berbagai kebutuhan kaos kaki sekolah, olahraga, kantor, hingga pesanan khusus dengan desain kustom langsung dari pabrik berkualitas tinggi ke seluruh Indonesia.
@@ -74,7 +74,7 @@
                 <div class="grid grid-cols-2 gap-4 items-end">
                     <div class="space-y-4">
                         <div class="rounded-2xl overflow-hidden aspect-[3/4] reveal-up shadow-lg border border-slate-100">
-                            <img src="{{ asset('images/dalam1.png') }}" width="300" height="400" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" alt="Gudang Kaos Kaki SDM NGR">
+                            <img src="{{ asset('images/dalam1.png') }}" width="300" height="400" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" alt="Gudang Kaos Kaki SDM Pusat Kaos Kaki">
                         </div>
                         <div class="bg-blue-brand p-5 rounded-2xl text-white reveal-up shadow-md">
                             <span class="text-2xl font-extrabold block mb-0.5 font-display">100%</span>
@@ -82,7 +82,7 @@
                         </div>
                     </div>
                     <div class="rounded-2xl overflow-hidden aspect-[4/5] reveal-up shadow-lg border border-slate-100" style="transition-delay: 0.1s">
-                        <img src="{{ asset('images/dalam2.png') }}" width="300" height="375" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" alt="Koleksi Kaos Kaki SDM NGR">
+                        <img src="{{ asset('images/dalam2.png') }}" width="300" height="375" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" alt="Koleksi Kaos Kaki SDM Pusat Kaos Kaki">
                     </div>
                 </div>
                 <!-- Floating Badge -->
@@ -103,7 +103,7 @@
         <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
             <span class="inline-block text-[10px] md:text-xs font-bold tracking-[0.25em] text-blue-brand uppercase bg-blue-50 px-3 py-1.5 rounded-full mb-3">Lokasi Kami</span>
             <h2 class="text-3xl md:text-4xl font-extrabold text-slate-800 tracking-tight font-display">
-                Temukan Lokasi Toko Pusat <span class="text-blue-brand">SDM & NGR</span>
+                Temukan Lokasi Toko Pusat <span class="text-blue-brand">SDM Pusat Kaos Kaki</span>
             </h2>
             <p class="text-slate-400 text-xs md:text-sm font-light mt-3 leading-relaxed">
                 Kami siap menyuplai dan memproses kebutuhan kaos kaki Anda dengan cepat langsung dari Tangerang, Banten.

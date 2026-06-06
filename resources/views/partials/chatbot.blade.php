@@ -49,7 +49,7 @@
                     <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 rounded-full border-2 border-[#102A6B] animate-pulse"></span>
                 </div>
                 <div>
-                    <h3 class="text-xs md:text-sm font-extrabold tracking-wide uppercase font-display">SDM & NGR Assistant</h3>
+                    <h3 class="text-xs md:text-sm font-extrabold tracking-wide uppercase font-display">SDM Pusat Kaos Kaki Assistant</h3>
                     <div class="flex items-center gap-1.5 mt-0.5">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                         <span class="text-[9px] text-[#00C9FF] font-bold uppercase tracking-wider">Asisten AI Online</span>
@@ -197,7 +197,7 @@
                     <div class="absolute -bottom-10 -right-10 w-24 h-24 bg-[#00C9FF]/10 rounded-full blur-xl"></div>
                     <div class="flex justify-between items-center">
                         <span class="text-[10px] text-slate-400 uppercase tracking-wider font-light">Merchant</span>
-                        <span class="text-[11px] font-bold text-white uppercase tracking-wider">SDM & NGR Socks</span>
+                        <span class="text-[11px] font-bold text-white uppercase tracking-wider">SDM Pusat Kaos Kaki Socks</span>
                     </div>
                     <div class="flex justify-between items-center">
                         <span class="text-[10px] text-slate-400 uppercase tracking-wider font-light">Tagihan ID</span>
@@ -322,7 +322,7 @@
                 messages: [
                     {
                         sender: 'bot',
-                        text: 'Halo! Selamat datang di <b>SDM & NGR Pusat Kaos Kaki</b>! 🧦<br><br>Saya asisten virtual Anda. Ada yang bisa saya bantu hari ini? Anda bisa menanyakan rekomendasi jenis kaos kaki, produk paling laris, atau melakukan pemesanan langsung dari sini!',
+                        text: 'Halo! Selamat datang di <b>SDM Pusat Kaos Kaki</b>! 🧦<br><br>Saya asisten virtual Anda. Ada yang bisa saya bantu hari ini? Anda bisa menanyakan rekomendasi jenis kaos kaki, produk paling laris, atau melakukan pemesanan langsung dari sini!',
                         time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
                     }
                 ],

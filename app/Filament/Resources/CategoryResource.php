@@ -40,12 +40,9 @@ class CategoryResource extends Resource
                             ->dehydrated()
                             ->required()
                             ->unique(Category::class, 'slug', ignoreRecord: true),
-                        Forms\Components\Textarea::make('description')
+                         Forms\Components\Textarea::make('description')
                             ->maxLength(65535)
                             ->columnSpanFull(),
-                        Forms\Components\FileUpload::make('image')
-                            ->image()
-                            ->directory('categories'),
                     ])
             ]);
     }
@@ -54,12 +51,6 @@ class CategoryResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\ImageColumn::make('image')
-                    ->label('Visual')
-                    ->square()
-                    ->size(50)
-                    ->extraImgAttributes(['class' => 'rounded-xl shadow-sm border border-slate-100 object-cover'])
-                    ->defaultImageUrl('https://ui-avatars.com/api/?name=Kategori&color=1976D2&background=E2E8F0'),
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('slug'),
@@ -73,6 +64,7 @@ class CategoryResource extends Resource
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

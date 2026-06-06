@@ -26,10 +26,10 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login()
+            ->login(\App\Filament\Pages\Auth\CustomLogin::class)
             ->profile()
             ->authGuard('admin')
-            ->brandName('SDM & NGR')
+            ->brandName('SDM Pusat Kaos Kaki')
             ->font('Outfit')
             ->sidebarCollapsibleOnDesktop()
             ->databaseNotifications()
@@ -45,7 +45,7 @@ class AdminPanelProvider extends PanelProvider
                 \Filament\View\PanelsRenderHook::BODY_START,
                 fn (): string => \Illuminate\Support\Facades\Blade::render('
                      <style>
-                        /* SDM & NGR — Premium Glassmorphic Admin Theme */
+                        /* SDM Pusat Kaos Kaki — Premium Glassmorphic Admin Theme */
                         :root {
                             --sdm-navy: #1E3A5F;
                             --sdm-blue: #1976D2;
@@ -127,7 +127,7 @@ class AdminPanelProvider extends PanelProvider
                         }
 
                         /* Premium White Glassmorphism Cards */
-                        .fi-card, .fi-section {
+                        .fi-card:not(:has(.sdm-dark-banner)), .fi-section:not(:has(.sdm-dark-banner)) {
                             background: rgba(255, 255, 255, 0.9) !important;
                             backdrop-filter: blur(10px) !important;
                             border: 1px solid rgba(226, 232, 240, 0.8) !important;
@@ -135,15 +135,20 @@ class AdminPanelProvider extends PanelProvider
                             box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.03) !important;
                             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
                         }
-                        .fi-card:hover, .fi-section:hover {
+                        .fi-card:not(:has(.sdm-dark-banner)):hover, .fi-section:not(:has(.sdm-dark-banner)):hover {
                             box-shadow: 0 15px 40px -10px rgba(15, 23, 42, 0.08) !important;
                         }
 
                         /* If a section contains our custom dark banner, make the wrapper section completely transparent and borderless! */
-                        .fi-section:has(.sdm-dark-banner) {
+                        .fi-section:has(.sdm-dark-banner),
+                        .fi-card:has(.sdm-dark-banner),
+                        .fi-wi:has(.sdm-dark-banner) {
                             background: transparent !important;
                             border: none !important;
                             box-shadow: none !important;
+                            padding: 0 !important;
+                        }
+                        .fi-wi:has(.sdm-dark-banner) > div {
                             padding: 0 !important;
                         }
 
@@ -324,9 +329,7 @@ class AdminPanelProvider extends PanelProvider
                 \App\Filament\Widgets\WelcomeBanner::class,
                 \App\Filament\Widgets\StatsOverview::class,
                 \App\Filament\Widgets\QuickActions::class,
-                \App\Filament\Widgets\IncomeChart::class,
-                \App\Filament\Widgets\TopProductsChart::class,
-                \App\Filament\Widgets\LowStockAlert::class,
+
                 \App\Filament\Widgets\RecentOrdersWidget::class,
             ])
             ->middleware([

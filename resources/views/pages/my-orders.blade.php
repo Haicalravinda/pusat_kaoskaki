@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Pesanan Saya | SDM & NGR Pusat Kaos Kaki')
+@section('title', 'Pesanan Saya | SDM Pusat Kaos Kaki')
 
 @section('content')
 @include('partials.navbar')
@@ -40,7 +40,7 @@
                         {{-- Top Header info --}}
                         <div class="px-6 py-4 bg-slate-50/50 border-b border-slate-100 flex flex-wrap justify-between items-center gap-3">
                             <div class="flex items-center gap-3 text-xs font-semibold text-slate-500">
-                                <span>No. Order: <strong class="text-slate-800 uppercase">SDMNGR-{{ $order->id }}</strong></span>
+                                <span>No. Order: <strong class="text-slate-800 uppercase">SDM-{{ $order->id }}</strong></span>
                                 <span class="text-slate-300">|</span>
                                 <span>{{ $order->created_at->format('d M Y, H:i') }}</span>
                             </div>

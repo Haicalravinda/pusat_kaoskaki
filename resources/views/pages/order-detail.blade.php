@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Detail Pesanan #' . $order->id . ' | SDM & NGR')
+@section('title', 'Detail Pesanan #' . $order->id . ' | SDM Pusat Kaos Kaki')
 
 @section('content')
 @include('partials.navbar')
@@ -23,7 +23,7 @@
                     <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-6">
                         <div>
                             <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Kode Pesanan</span>
-                            <h2 class="text-lg font-black text-slate-800 font-display uppercase mt-0.5">SDMNGR-{{ $order->id }}</h2>
+                            <h2 class="text-lg font-black text-slate-800 font-display uppercase mt-0.5">SDM-{{ $order->id }}</h2>
                         </div>
                         <div class="text-right">
                             <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Tanggal Pemesanan</span>

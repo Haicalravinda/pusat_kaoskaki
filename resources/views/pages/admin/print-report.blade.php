@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan Penjualan SDM & NGR</title>
+    <title>Laporan Penjualan SDM Pusat Kaos Kaki</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -166,7 +166,7 @@
     <!-- Header -->
     <div class="header">
         <div class="brand-info">
-            <h1>SDM & NGR PUSAT KAOS KAKI</h1>
+            <h1>SDM Pusat Kaos Kaki</h1>
             <p>Pasar Kemis, Tangerang, Banten, Indonesia</p>
         </div>
         <div class="report-meta">
@@ -248,7 +248,7 @@
 
     <!-- Footer -->
     <div class="footer">
-        <div>Laporan dicetak otomatis oleh sistem manajemen terpadu SDM & NGR.</div>
+        <div>Laporan dicetak otomatis oleh sistem manajemen terpadu SDM Pusat Kaos Kaki.</div>
         <div>Tanggal cetak: {{ now()->format('d F Y H:i:s') }}</div>
     </div>
 

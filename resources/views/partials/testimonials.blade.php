@@ -12,7 +12,7 @@
                 $reviews = [
                     ['text' => 'Kaos kaki nya bagus banget, bahan lembut dan nyaman. Sudah langganan beli di sini untuk stok toko saya. Harga grosirnya paling murah!', 'name' => 'Budi Santoso', 'role' => 'Pemilik Toko Pakaian', 'rating' => 5],
                     ['text' => 'Varian produknya lengkap banget, dari anak-anak sampai dewasa ada semua. Pengiriman cepat dan packing rapi. Recommended!', 'name' => 'Siti Nurhaliza', 'role' => 'Reseller Online', 'rating' => 5],
-                    ['text' => 'Saya beli untuk jualan di marketplace, alhamdulillah untung lumayan karena harga dari SDM & NGR memang paling bersaing. Kualitasnya oke punya!', 'name' => 'Ahmad Fauzi', 'role' => 'Seller Shopee', 'rating' => 5],
+                    ['text' => 'Saya beli untuk jualan di marketplace, alhamdulillah untung lumayan karena harga dari SDM Pusat Kaos Kaki memang paling bersaing. Kualitasnya oke punya!', 'name' => 'Ahmad Fauzi', 'role' => 'Seller Shopee', 'rating' => 5],
                 ];
             @endphp
             @foreach($reviews as $i => $r)

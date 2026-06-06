@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Produsen & Distributor Kaos Kaki | SDM & NGR')
+@section('title', 'Produsen & Distributor Kaos Kaki | SDM Pusat Kaos Kaki')
 
 @push('styles')
     @vite(['resources/css/pages/home.css'])
@@ -140,7 +140,7 @@
                     <div class="lg:col-span-5 relative hidden lg:block">
                         <div class="absolute -inset-4 bg-blue-500/10 rounded-[2.5rem] blur-xl"></div>
                         <div class="relative rounded-[2rem] border border-white/10 overflow-hidden shadow-2xl bg-slate-900/60 p-2 hover:scale-102 transition-transform duration-500">
-                            <img src="{{ asset('images/reseller_partnership.png') }}" class="w-full aspect-square rounded-[1.5rem] object-cover shadow-lg" alt="SDM & NGR Reseller Program">
+                            <img src="{{ asset('images/reseller_partnership.png') }}" class="w-full aspect-square rounded-[1.5rem] object-cover shadow-lg" alt="SDM Pusat Kaos Kaki Reseller Program">
                         </div>
                     </div>
                 </div>

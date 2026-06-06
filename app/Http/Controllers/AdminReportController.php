@@ -22,19 +22,25 @@ class AdminReportController extends Controller
 
         $startDate = $request->input('start_date');
         $endDate = $request->input('end_date');
+        $ids = $request->input('ids');
 
         $query = Order::with(['items.product', 'user', 'cabang'])->latest();
 
-        if ($startDate) {
-            $query->whereDate('created_at', '>=', Carbon::parse($startDate));
-        }
-        if ($endDate) {
-            $query->whereDate('created_at', '<=', Carbon::parse($endDate));
+        if ($ids) {
+            $idsArray = is_array($ids) ? $ids : explode(',', $ids);
+            $query->whereIn('id', $idsArray);
+        } else {
+            if ($startDate) {
+                $query->whereDate('created_at', '>=', Carbon::parse($startDate));
+            }
+            if ($endDate) {
+                $query->whereDate('created_at', '<=', Carbon::parse($endDate));
+            }
         }
 
         $orders = $query->get();
 
-        $filename = "Laporan_Penjualan_SDM_NGR_" . now()->format('Ymd_His') . ".csv";
+        $filename = "Laporan_Penjualan_SDM_" . now()->format('Ymd_His') . ".csv";
 
         $headers = [
             "Content-type"        => "text/csv; charset=UTF-8",
@@ -111,14 +117,20 @@ class AdminReportController extends Controller
 
         $startDate = $request->input('start_date');
         $endDate = $request->input('end_date');
+        $ids = $request->input('ids');
 
         $query = Order::with(['items.product', 'user', 'cabang'])->latest();
 
-        if ($startDate) {
-            $query->whereDate('created_at', '>=', Carbon::parse($startDate));
-        }
-        if ($endDate) {
-            $query->whereDate('created_at', '<=', Carbon::parse($endDate));
+        if ($ids) {
+            $idsArray = is_array($ids) ? $ids : explode(',', $ids);
+            $query->whereIn('id', $idsArray);
+        } else {
+            if ($startDate) {
+                $query->whereDate('created_at', '>=', Carbon::parse($startDate));
+            }
+            if ($endDate) {
+                $query->whereDate('created_at', '<=', Carbon::parse($endDate));
+            }
         }
 
         $orders = $query->get();

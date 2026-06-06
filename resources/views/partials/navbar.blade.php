@@ -79,9 +79,9 @@
     <div class="max-w-7xl mx-auto flex justify-between items-center">
         <!-- Logo Brand -->
         <a wire:navigate href="{{ route('home') }}" class="group flex items-center gap-2.5">
-            <img src="{{ asset('images/logo_sdm_ngr.png') }}" alt="SDM & NGR Logo" width="40" height="40" class="w-10 h-10 rounded-lg object-contain bg-white shadow-sm border border-slate-100 p-0.5 group-hover:scale-105 transition-transform">
+            <img src="{{ asset('images/logo_sdm.png') }}" alt="SDM Pusat Kaos Kaki Logo" width="40" height="40" class="w-10 h-10 rounded-lg object-contain bg-white shadow-sm border border-slate-100 p-0.5 group-hover:scale-105 transition-transform">
             <div class="flex flex-col">
-                <span class="text-base md:text-lg font-black tracking-tight text-slate-800 uppercase font-display leading-tight">SDM & NGR</span>
+                <span class="text-base md:text-lg font-black tracking-tight text-slate-800 uppercase font-display leading-tight">SDM Pusat Kaos Kaki</span>
                 <span class="text-[8px] font-bold tracking-[0.2em] uppercase text-slate-400 leading-none">Pusat Kaos Kaki</span>
             </div>
         </a>

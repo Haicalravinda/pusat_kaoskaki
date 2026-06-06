@@ -34,7 +34,6 @@ class StatsOverview extends BaseWidget
         // Dynamic today calculation
         $todayOrders = Order::whereDate('created_at', today())->count();
         
-        $totalRevenue = $revenueQuery->sum('total_price');
         $totalProducts = Product::where('is_available', true)->count();
 
         return [
@@ -43,11 +42,6 @@ class StatsOverview extends BaseWidget
                 ->descriptionIcon('heroicon-m-shopping-bag', IconPosition::Before)
                 ->chart([7, 3, 10, 5, 15, 8, 17])
                 ->color('primary'),
-            Stat::make('Total Pendapatan', 'Rp ' . number_format($totalRevenue, 0, ',', '.'))
-                ->description('Dari pesanan yang lunas terbayar')
-                ->descriptionIcon('heroicon-m-banknotes', IconPosition::Before)
-                ->chart([15, 4, 10, 2, 12, 4, 20])
-                ->color('success'),
             Stat::make('Produk Aktif', $totalProducts)
                 ->description('Tersedia di katalog')
                 ->descriptionIcon('heroicon-m-cube', IconPosition::Before)

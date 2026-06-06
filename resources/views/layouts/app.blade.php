@@ -4,26 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="description" content="SDM & NGR Pusat Kaos Kaki - Distributor & pusat grosir kaos kaki terlengkap. Harga pabrik, kualitas premium untuk reseller & retail.">
-    <meta name="keywords" content="kaos kaki, pusat kaos kaki, grosir kaos kaki, distributor kaos kaki, SDM NGR, kaos kaki murah, kaos kaki premium">
+    <meta name="description" content="SDM Pusat Kaos Kaki - Distributor & pusat grosir kaos kaki terlengkap. Harga pabrik, kualitas premium untuk reseller & retail.">
+    <meta name="keywords" content="kaos kaki, pusat kaos kaki, grosir kaos kaki, distributor kaos kaki, SDM Pusat Kaos Kaki, kaos kaki murah, kaos kaki premium">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ url()->current() }}">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="@yield('title', 'SDM & NGR | Pusat Kaos Kaki Premium')">
-    <meta property="og:description" content="SDM & NGR Pusat Kaos Kaki - Produsen & distributor grosir kaos kaki berkualitas premium langsung dari pabrik.">
-    <meta property="og:image" content="{{ asset('images/logo_sdm_ngr.png') }}">
+    <meta property="og:title" content="@yield('title', 'SDM Pusat Kaos Kaki | Pusat Kaos Kaki Premium')">
+    <meta property="og:description" content="SDM Pusat Kaos Kaki - Produsen & distributor grosir kaos kaki berkualitas premium langsung dari pabrik.">
+    <meta property="og:image" content="{{ asset('images/logo_sdm.png') }}">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="{{ url()->current() }}">
-    <meta property="twitter:title" content="@yield('title', 'SDM & NGR | Pusat Kaos Kaki Premium')">
-    <meta property="twitter:description" content="SDM & NGR Pusat Kaos Kaki - Produsen & distributor grosir kaos kaki berkualitas premium langsung dari pabrik.">
-    <meta property="twitter:image" content="{{ asset('images/logo_sdm_ngr.png') }}">
+    <meta property="twitter:title" content="@yield('title', 'SDM Pusat Kaos Kaki | Pusat Kaos Kaki Premium')">
+    <meta property="twitter:description" content="SDM Pusat Kaos Kaki - Produsen & distributor grosir kaos kaki berkualitas premium langsung dari pabrik.">
+    <meta property="twitter:image" content="{{ asset('images/logo_sdm.png') }}">
     
-    <title>@yield('title', 'SDM & NGR | Pusat Kaos Kaki')</title>
+    <title>@yield('title', 'SDM Pusat Kaos Kaki | Pusat Kaos Kaki')</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +51,7 @@
     <!-- Page Preloader -->
     <div id="preloader" class="fixed inset-0 z-[1000] gradient-hero flex flex-col items-center justify-center text-white" aria-hidden="true">
         <div class="relative overflow-hidden mb-8">
-            <span class="text-3xl md:text-5xl font-black tracking-[-0.04em] uppercase block preloader-logo font-display">SDM & NGR</span>
+            <span class="text-3xl md:text-5xl font-black tracking-[-0.04em] uppercase block preloader-logo font-display">SDM Pusat Kaos Kaki</span>
         </div>
         <div class="flex flex-col items-center gap-3">
             <div class="w-28 h-[2px] bg-white/10 relative overflow-hidden rounded-full">

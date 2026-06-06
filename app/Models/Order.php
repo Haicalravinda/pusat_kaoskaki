@@ -44,8 +44,16 @@ class Order extends Model
             }
 
             // Check if payment_status changed
-            if ($order->isDirty('payment_status') && !$order->isDirty('status')) {
-                if ($order->payment_status === 'paid') {
+            if ($order->isDirty('payment_status')) {
+                if ($order->payment_status === 'paid' && $order->getOriginal('payment_status') !== 'paid') {
+                    // Decrement stock for each item in the order
+                    foreach ($order->items as $item) {
+                        $product = $item->product;
+                        if ($product) {
+                            $product->decrement('stock', $item->quantity);
+                        }
+                    }
+
                     $message = 'Pembayaran untuk pesanan #' . $order->id . ' telah kami terima secara lunas. Terima kasih!';
                     if ($order->user) {
                         $order->user->notify(new \App\Notifications\OrderStatusNotification(

@@ -50,6 +50,14 @@ class User extends Authenticatable implements FilamentUser
     }
 
     /**
+     * Check if user has super admin role.
+     */
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === 'super_admin';
+    }
+
+    /**
      * Check if user has admin role.
      */
     public function isAdmin(): bool
@@ -74,10 +82,18 @@ class User extends Authenticatable implements FilamentUser
     }
 
     /**
-     * Determine if the user can access the Filament admin panel.
+     * Determine if the user can access the Filament panel.
      */
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->isAdmin();
+        if ($panel->getId() === 'owner') {
+            return $this->isSuperAdmin();
+        }
+
+        if ($panel->getId() === 'admin') {
+            return $this->isAdmin();
+        }
+
+        return false;
     }
 }

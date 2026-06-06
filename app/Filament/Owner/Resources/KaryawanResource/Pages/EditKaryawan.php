@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Filament\Owner\Resources\KaryawanResource\Pages;
+
+use App\Filament\Owner\Resources\KaryawanResource;
+use Filament\Actions;
+use Filament\Resources\Pages\EditRecord;
+
+class EditKaryawan extends EditRecord
+{
+    protected static string $resource = KaryawanResource::class;
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            Actions\DeleteAction::make(),
+        ];
+    }
+}

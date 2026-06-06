@@ -25,14 +25,23 @@ class DatabaseSeeder extends Seeder
         \Illuminate\Support\Facades\Schema::enableForeignKeyConstraints();
 
         User::where('email', 'admin@kopisiku.com')->delete();
-        User::where('email', 'admin@sdmngr.com')->delete();
+        User::where('email', 'admin@sdm.com')->delete();
+        User::where('email', 'owner@sdm.com')->delete();
 
-        // 00. Admin User SDM & NGR
+        // 00. Admin User SDM Pusat Kaos Kaki
         User::create([
-            'name' => 'Admin SDM & NGR',
-            'email' => 'admin@sdmngr.com',
+            'name' => 'Admin SDM Pusat Kaos Kaki',
+            'email' => 'admin@sdm.com',
             'password' => \Illuminate\Support\Facades\Hash::make('password'),
             'role' => 'admin',
+        ]);
+
+        // 00. Owner User SDM Pusat Kaos Kaki
+        User::create([
+            'name' => 'Bos SDM Pusat Kaos Kaki',
+            'email' => 'owner@sdm.com',
+            'password' => \Illuminate\Support\Facades\Hash::make('password'),
+            'role' => 'super_admin',
         ]);
 
         // 0. Inventories (Stok Bahan Baku Kaos Kaki)

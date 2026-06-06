@@ -84,12 +84,28 @@
                                 <span class="text-base font-black text-slate-950 font-display">Rp {{ number_format($product->price, 0, ',', '.') }}<span class="text-xs font-normal text-slate-400">/lsn</span></span>
                             </div>
                             
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Stok Tersedia</span>
+                                @if($product->stock > 0)
+                                    <span class="font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200/60">{{ $product->stock }} {{ $product->stock_unit }}</span>
+                                @else
+                                    <span class="font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-md border border-red-100">Habis</span>
+                                @endif
+                            </div>
+                            
                             <!-- CTA Button -->
-                            <a href="{{ route('checkout.show', $product->id) }}" 
-                               class="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-                                Pesan Sekarang
-                            </a>
+                            @if($product->stock > 0)
+                                <a href="{{ route('checkout.show', $product->id) }}" 
+                                   class="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                                    Pesan Sekarang
+                                </a>
+                            @else
+                                <button disabled
+                                   class="w-full flex items-center justify-center gap-2 bg-slate-200 text-slate-400 py-3 rounded-xl text-xs font-bold uppercase tracking-wider cursor-not-allowed">
+                                    Stok Habis
+                                </button>
+                            @endif
                         </div>
                     </div>
                 </div>

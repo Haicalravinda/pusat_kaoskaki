@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Checkout ' . $product->name . ' | SDM & NGR')
+@section('title', 'Checkout ' . $product->name . ' | SDM Pusat Kaos Kaki')
 
 @section('content')
 @include('partials.navbar')
@@ -161,7 +161,7 @@
                         <div class="absolute -bottom-10 -right-10 w-28 h-28 bg-[#00C9FF]/10 rounded-full blur-2xl"></div>
                         <div class="flex justify-between items-center">
                             <span class="text-[10px] text-slate-400 uppercase tracking-wider font-light">Merchant</span>
-                            <span class="text-xs font-bold text-white uppercase tracking-wider">SDM & NGR Socks</span>
+                            <span class="text-xs font-bold text-white uppercase tracking-wider">SDM Pusat Kaos Kaki Socks</span>
                         </div>
                         <div class="flex justify-between items-center">
                             <span class="text-[10px] text-slate-400 uppercase tracking-wider font-light">Tagihan ID</span>

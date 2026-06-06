@@ -17,8 +17,8 @@ return new class extends Migration
             $table->string('phone')->nullable()->after('role');
         });
 
-        // Set existing admin@sdmngr.com as admin role
-        DB::table('users')->where('email', 'admin@sdmngr.com')->update(['role' => 'admin']);
+        // Set existing admin@sdm.com as admin role
+        DB::table('users')->where('email', 'admin@sdm.com')->update(['role' => 'admin']);
     }
 
     /**

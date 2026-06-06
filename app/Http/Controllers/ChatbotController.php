@@ -21,12 +21,12 @@ class ChatbotController extends Controller
         if (empty($apiKey) || $apiKey === 'PASTE_YOUR_GEMINI_API_KEY_HERE') {
             return response()->json([
                 'success' => true,
-                'reply' => '👋 Halo! Terima kasih telah menghubungi asisten virtual <b>SDM & NGR Pusat Kaos Kaki</b>.<br><br>⚠️ <i>Catatan Developer: Kunci API Gemini belum dikonfigurasi di file <b>.env</b> (GEMINI_API_KEY).</i><br><br>Ada yang bisa saya bantu mengenai kaos kaki sekolah, olahraga, kantor, atau custom logo hari ini?',
+                'reply' => '👋 Halo! Terima kasih telah menghubungi asisten virtual <b>SDM Pusat Kaos Kaki</b>.<br><br>⚠️ <i>Catatan Developer: Kunci API Gemini belum dikonfigurasi di file <b>.env</b> (GEMINI_API_KEY).</i><br><br>Ada yang bisa saya bantu mengenai kaos kaki sekolah, olahraga, kantor, atau custom logo hari ini?',
             ]);
         }
 
         // Formulate the prompt with strict guidelines
-        $systemPrompt = "Anda adalah asisten AI ramah dari \"SDM & NGR Pusat Kaos Kaki Tangerang\" (Produsen & Distributor Utama Kaos Kaki Komputerisasi Premium). " .
+        $systemPrompt = "Anda adalah asisten AI ramah dari \"SDM Pusat Kaos Kaki\" (Produsen & Distributor Utama Kaos Kaki Komputerisasi Premium). " .
             "Berpusat di Tangerang (Pusat & Gudang Utama). Kami melayani penjualan grosir maupun eceran/retail ke seluruh Indonesia.\n\n" .
             "Informasi Produk Utama Kami:\n" .
             "1. Kaos Kaki Sekolah: SD, SMP, SMA, Pramuka (bisa polos, logo sekolah, telapak hitam).\n" .
@@ -39,8 +39,8 @@ class ChatbotController extends Controller
             "Aturan Penting Jawab:\n" .
             "- Jawablah menggunakan bahasa Indonesia yang ramah, profesional, sopan, dan persuasif.\n" .
             "- Gunakan emoji kaos kaki (🧦) atau emoji relevan lainnya agar percakapan terasa hidup.\n" .
-            "- Batasi jawaban Anda hanya seputar kaos kaki, pesanan, harga grosir, info reseller, produk SDM & NGR, atau sapaan ramah.\n" .
-            "- Jika pengguna menanyakan hal di luar kaos kaki atau di luar toko SDM & NGR (seperti pemrograman, resep masakan, dll), jawablah dengan sopan bahwa Anda adalah asisten khusus kaos kaki SDM & NGR dan tidak dapat menjawab pertanyaan di luar topik tersebut.\n\n" .
+            "- Batasi jawaban Anda hanya seputar kaos kaki, pesanan, harga grosir, info reseller, produk SDM Pusat Kaos Kaki, atau sapaan ramah.\n" .
+            "- Jika pengguna menanyakan hal di luar kaos kaki atau di luar toko SDM Pusat Kaos Kaki (seperti pemrograman, resep masakan, dll), jawablah dengan sopan bahwa Anda adalah asisten khusus kaos kaki SDM Pusat Kaos Kaki dan tidak dapat menjawab pertanyaan di luar topik tersebut.\n\n" .
             "Pesan Pengguna: " . $userMessage;
 
         try {

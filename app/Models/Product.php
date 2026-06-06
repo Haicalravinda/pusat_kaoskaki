@@ -12,12 +12,13 @@ class Product extends Model
 
     protected $fillable = [
         'category_id', 'name', 'slug', 'description', 'price', 
-        'image', 'is_available', 'roast_level'
+        'image', 'is_available', 'roast_level', 'stock', 'stock_unit'
     ];
 
     protected $casts = [
         'is_available' => 'boolean',
         'price' => 'decimal:2',
+        'stock' => 'integer',
     ];
 
     protected static function boot()

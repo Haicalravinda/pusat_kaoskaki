@@ -4,9 +4,9 @@
         <div class="grid md:grid-cols-4 gap-12 mb-12">
             <div class="md:col-span-2">
                 <div class="flex items-center gap-3 mb-5">
-                    <img src="{{ asset('images/logo_sdm_ngr.png') }}" alt="SDM & NGR Logo" width="40" height="40" loading="lazy" class="w-10 h-10 rounded-lg object-contain bg-white p-0.5 shadow-md">
+                    <img src="{{ asset('images/logo_sdm.png') }}" alt="SDM Pusat Kaos Kaki Logo" width="40" height="40" loading="lazy" class="w-10 h-10 rounded-lg object-contain bg-white p-0.5 shadow-md">
                     <div>
-                        <span class="text-xl font-extrabold tracking-tight uppercase font-display block leading-tight">SDM & NGR</span>
+                        <span class="text-xl font-extrabold tracking-tight uppercase font-display block leading-tight">SDM Pusat Kaos Kaki</span>
                         <span class="text-[8px] font-bold tracking-[0.2em] uppercase text-slate-400">Pusat Kaos Kaki</span>
                     </div>
                 </div>
@@ -36,7 +36,7 @@
             </div>
         </div>
         <div class="border-t border-white/5 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px]">
-            <span class="text-slate-500">&copy; {{ date('Y') }} SDM & NGR Pusat Kaos Kaki. All rights reserved.</span>
+            <span class="text-slate-500">&copy; {{ date('Y') }} SDM Pusat Kaos Kaki. All rights reserved.</span>
             <span class="text-slate-500">Tangerang (Pusat & Gudang Utama) &bull; Indonesia</span>
         </div>
     </div>
