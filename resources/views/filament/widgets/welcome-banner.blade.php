@@ -11,13 +11,18 @@
         <div style="position:relative; z-index:10; padding:3rem 3.5rem; display:flex; flex-direction:row; justify-content:space-between; align-items:center; gap:2.5rem;">
             {{-- Left Side: Text and Grid Stats --}}
             <div style="flex:1;">
-                {{-- Status Badge --}}
-                <div style="display:inline-flex; align-items:center; gap:0.6rem; padding:0.5rem 1.25rem; border-radius:9999px; background:rgba(0,201,255,0.1); border:1px solid rgba(0,201,255,0.2); margin-bottom:2rem;">
-                    <span style="position:relative; display:inline-flex; width:0.55rem; height:0.55rem;">
-                        <span style="position:absolute; display:inline-flex; width:100%; height:100%; border-radius:9999px; background:#00C9FF; opacity:0.75; animation:ping 1.2s cubic-bezier(0,0,0.2,1) infinite;"></span>
-                        <span style="position:relative; display:inline-flex; border-radius:9999px; width:0.55rem; height:0.55rem; background:#00C9FF;"></span>
+                {{-- Status Badge Row with Live Clock --}}
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.25rem; margin-bottom:2rem; width:100%;">
+                    <div style="display:inline-flex; align-items:center; gap:0.6rem; padding:0.5rem 1.25rem; border-radius:9999px; background:rgba(0,201,255,0.1); border:1px solid rgba(0,201,255,0.2);">
+                        <span style="position:relative; display:inline-flex; width:0.55rem; height:0.55rem;">
+                            <span style="position:absolute; display:inline-flex; width:100%; height:100%; border-radius:9999px; background:#00C9FF; opacity:0.75; animation:ping 1.2s cubic-bezier(0,0,0.2,1) infinite;"></span>
+                            <span style="position:relative; display:inline-flex; border-radius:9999px; width:0.55rem; height:0.55rem; background:#00C9FF;"></span>
+                        </span>
+                        <span style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.22em; color:rgba(147,197,253,0.95);">SDM Pusat Kaos Kaki • Sistem Manajemen Terpadu</span>
+                    </div>
+                    <span id="realtime-admin-clock" style="font-size:0.8rem; font-weight:800; color:#00C9FF; letter-spacing:0.02em;">
+                        --:--:-- WIB
                     </span>
-                    <span style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.22em; color:rgba(147,197,253,0.95);">SDM Pusat Kaos Kaki • Sistem Manajemen Terpadu</span>
                 </div>
 
                 {{-- Heading --}}
@@ -104,4 +109,40 @@
             }
         }
     </style>
+
+    <script>
+        (function() {
+            function updateAdminClock() {
+                const el = document.getElementById('realtime-admin-clock');
+                if (!el) return;
+
+                const now = new Date();
+                const options = {
+                    timeZone: 'Asia/Jakarta',
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                };
+
+                try {
+                    const formatter = new Intl.DateTimeFormat('id-ID', options);
+                    let formatted = formatter.format(now).replace(/pukul\s/g, '').replace(/,/g, '');
+                    el.textContent = formatted + ' WIB';
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+
+            updateAdminClock();
+            setInterval(updateAdminClock, 1000);
+
+            // Support Livewire navigation
+            document.addEventListener('livewire:navigated', updateAdminClock);
+        })();
+    </script>
 </x-filament-widgets::widget>

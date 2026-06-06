@@ -36,7 +36,10 @@
                         Dashboard • Executive View</span>
                 </div>
                 <span
-                    style="font-size:0.8rem; font-weight:600; color:#A8A29E; letter-spacing:0.02em;">{{ now()->translatedFormat('l, d F Y') }}</span>
+                    id="realtime-owner-clock"
+                    style="font-size:0.8rem; font-weight:800; color:#FBBF24; letter-spacing:0.02em;">
+                    --:--:-- WIB
+                </span>
             </div>
 
             {{-- Heading --}}
@@ -130,4 +133,40 @@
             }
         }
     </style>
+
+    <script>
+        (function() {
+            function updateOwnerClock() {
+                const el = document.getElementById('realtime-owner-clock');
+                if (!el) return;
+
+                const now = new Date();
+                const options = {
+                    timeZone: 'Asia/Jakarta',
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                };
+
+                try {
+                    const formatter = new Intl.DateTimeFormat('id-ID', options);
+                    let formatted = formatter.format(now).replace(/pukul\s/g, '').replace(/,/g, '');
+                    el.textContent = formatted + ' WIB';
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+
+            updateOwnerClock();
+            setInterval(updateOwnerClock, 1000);
+
+            // Support Livewire navigation
+            document.addEventListener('livewire:navigated', updateOwnerClock);
+        })();
+    </script>
 </x-filament-widgets::widget>

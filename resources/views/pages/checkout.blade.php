@@ -94,7 +94,7 @@
             <!-- Right Side: Checkout / Transaction Details Form (Col span 7) -->
             <div class="lg:col-span-7 reveal-up">
                 <!-- Main Form State -->
-                <div x-show="state === 'form'" class="bg-white border border-slate-200/60 rounded-[2.5rem] p-6 md:p-10 shadow-[0_4px_25px_rgba(15,23,42,0.02)] space-y-6">
+                <div x-show="state === 'form'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform translate-y-4" x-transition:enter-end="opacity-100 transform translate-y-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 transform translate-y-0" x-transition:leave-end="opacity-0 transform -translate-y-4" class="bg-white border border-slate-200/60 rounded-[2.5rem] p-6 md:p-10 shadow-[0_4px_25px_rgba(15,23,42,0.02)] space-y-6">
                     <div>
                         <h3 class="text-lg font-bold uppercase font-display tracking-wider text-slate-800">Formulir Pengiriman</h3>
                         <p class="text-xs text-slate-400 mt-1">Lengkapi data Anda dengan benar untuk keperluan pengiriman ekspedisi dan faktur digital.</p>
@@ -149,7 +149,7 @@
                 </div>
 
                 <!-- Simulation Midtrans Gateway Panel State (Shown when state is 'mock_payment') -->
-                <div x-show="state === 'mock_payment'" class="bg-slate-900 border border-slate-800 rounded-[2.5rem] p-6 md:p-10 shadow-xl space-y-6 max-w-xl mx-auto text-white">
+                <div x-show="state === 'mock_payment'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform translate-y-4" x-transition:enter-end="opacity-100 transform translate-y-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 transform translate-y-0" x-transition:leave-end="opacity-0 transform -translate-y-4" class="bg-slate-900 border border-slate-800 rounded-[2.5rem] p-6 md:p-10 shadow-xl space-y-6 max-w-xl mx-auto text-white">
                     <div class="text-center space-y-2">
                         <span class="inline-block text-[10px] font-black uppercase tracking-[0.25em] bg-blue-500/20 text-[#00C9FF] px-4 py-2 rounded-full border border-blue-500/25">Midtrans Sandbox Simulator</span>
                         <h4 class="text-xl font-bold tracking-wide uppercase font-display">Virtual Account Transfer</h4>
@@ -204,7 +204,7 @@
                 </div>
 
                 <!-- Transaction Success Showcase State -->
-                <div x-show="state === 'success'" class="bg-white border border-slate-100 rounded-[2.5rem] p-8 md:p-12 shadow-[0_8px_30px_rgba(0,0,0,0.02)] text-center space-y-6 max-w-xl mx-auto reveal-up">
+                <div x-show="state === 'success'" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 transform translate-y-4" x-transition:enter-end="opacity-100 transform translate-y-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 transform translate-y-0" x-transition:leave-end="opacity-0 transform -translate-y-4" class="bg-white border border-slate-100 rounded-[2.5rem] p-8 md:p-12 shadow-[0_8px_30px_rgba(0,0,0,0.02)] text-center space-y-6 max-w-xl mx-auto">
                     <div class="w-20 h-20 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mx-auto border border-emerald-100 shadow-sm shadow-emerald-100/50">
                         <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
@@ -261,11 +261,10 @@
             state: 'form', // 'form', 'mock_payment', 'success'
             loading: false,
             
-            // Form Model
             name: '{{ Auth::user()->name }}',
             phone: '{{ Auth::user()->phone ?? '' }}',
             qty: 1,
-            address: '{{ Auth::user()->orders()->latest()->first()->customer_address ?? '' }}',
+            address: '{{ Auth::user()->orders()->latest()->first()?->customer_address ?? '' }}',
             notes: '',
 
             // Transaction Data

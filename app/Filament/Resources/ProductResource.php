@@ -57,6 +57,16 @@ class ProductResource extends Resource
                             ->label('Tersedia')
                             ->required()
                             ->default(true),
+                        Forms\Components\TextInput::make('stock')
+                            ->label('Jumlah Stok')
+                            ->required()
+                            ->numeric()
+                            ->default(0),
+                        Forms\Components\TextInput::make('stock_unit')
+                            ->label('Satuan Stok')
+                            ->placeholder('e.g. lusin, kodi, pcs')
+                            ->default('pcs')
+                            ->required(),
                         Forms\Components\Textarea::make('description')
                             ->maxLength(65535)
                             ->columnSpanFull(),
@@ -78,7 +88,7 @@ class ProductResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('image')
-                    ->label('Visual')
+                    ->label('Gambar')
                     ->square()
                     ->size(50)
                     ->extraImgAttributes(['class' => 'rounded-xl shadow-sm border border-slate-100 object-cover'])
@@ -92,6 +102,16 @@ class ProductResource extends Resource
                     ->money('IDR')
                     ->sortable()
                     ->weight('bold'),
+                Tables\Columns\TextColumn::make('stock')
+                    ->label('Stok')
+                    ->formatStateUsing(fn ($state, Product $record): string => "{$state} {$record->stock_unit}")
+                    ->badge()
+                    ->color(fn (int $state): string => match (true) {
+                        $state <= 10 => 'danger',
+                        $state <= 20 => 'warning',
+                        default => 'success',
+                    })
+                    ->sortable(),
                 Tables\Columns\IconColumn::make('is_available')
                     ->label('Ready?')
                     ->boolean(),
@@ -106,6 +126,7 @@ class ProductResource extends Resource
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

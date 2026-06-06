@@ -117,7 +117,7 @@
                 platform: '',
                 
                 submitToWhatsApp() {
-                    let message = `Halo SDM & NGR, saya ingin mendaftar sebagai reseller.\n\n` +
+                    let message = `Halo SDM Pusat Kaos Kaki, saya ingin mendaftar sebagai reseller.\n\n` +
                                   `• Nama Lengkap: ${this.name}\n` +
                                   `• No. WhatsApp: ${this.phone}\n` +
                                   `• Alamat Kirim: ${this.address}\n` +
