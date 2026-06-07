@@ -76,12 +76,12 @@
                     <!-- Reactive Total Pricing Calculator Card -->
                     <div class="mt-8 pt-6 border-t border-slate-100 space-y-4">
                         <div class="flex justify-between items-center text-xs text-slate-500">
-                            <span>Harga Satuan (Lusin)</span>
+                            <span>Harga Satuan (Pcs)</span>
                             <span class="font-bold text-slate-800">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
                         </div>
                         <div class="flex justify-between items-center text-xs text-slate-500">
                             <span>Kuantitas Pembelian</span>
-                            <span class="font-bold text-slate-800" x-text="qty + ' Lusin'"></span>
+                            <span class="font-bold text-slate-800" x-text="qty + ' Pcs'"></span>
                         </div>
                         <div class="border-t border-slate-100 pt-4 flex justify-between items-end">
                             <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Total Pembayaran</span>
@@ -116,7 +116,7 @@
                         <!-- Input Quantity & Branch Info -->
                         <div class="grid sm:grid-cols-2 gap-5">
                             <div class="space-y-2">
-                                <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest">Jumlah Order (Lusin)</label>
+                                <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest">Jumlah Order (Pcs)</label>
                                 <input type="number" x-model.number="qty" min="1" required class="w-full bg-slate-50/50 border border-slate-200/80 rounded-xl px-4 py-3.5 text-xs md:text-sm font-black text-slate-800 outline-none focus:border-blue-600 focus:bg-white focus:ring-1 focus:ring-blue-600/20 transition-all">
                             </div>
                             <div class="space-y-2">
@@ -232,7 +232,7 @@
                         </div>
                         <div class="flex justify-between items-center text-xs">
                             <span class="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Jumlah</span>
-                            <span class="font-bold text-slate-800 text-xs" x-text="qty + ' Lusin'"></span>
+                            <span class="font-bold text-slate-800 text-xs" x-text="qty + ' Pcs'"></span>
                         </div>
                         <div class="border-t border-slate-200/60 pt-3.5 flex justify-between items-center text-xs">
                             <span class="text-slate-500 uppercase tracking-wider font-extrabold text-[9px]">Total Terbayar</span>
@@ -273,7 +273,7 @@
 
             submitForm() {
                 if (this.qty < 1) {
-                    alert('Kuantitas pesanan minimal adalah 1 lusin!');
+                    alert('Kuantitas pesanan minimal adalah 1 pcs!');
                     return;
                 }
                 

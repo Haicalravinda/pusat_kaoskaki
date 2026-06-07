@@ -168,10 +168,61 @@ class OrderResource extends Resource
                         'completed' => 'Selesai',
                         'cancelled' => 'Dibatalkan',
                     ]),
+                Tables\Filters\SelectFilter::make('payment_status')
+                    ->label('Status Pembayaran')
+                    ->options([
+                        'paid' => 'Sudah Dibayar',
+                        'unpaid' => 'Belum Dibayar',
+                    ]),
                 Tables\Filters\SelectFilter::make('cabang_id')
                     ->relationship('cabang', 'number')
-                    ->label('Cabang')
+                    ->label('Cabang Toko'),
+                Tables\Filters\Filter::make('created_at')
+                    ->form([
+                        Forms\Components\Grid::make(2)
+                            ->schema([
+                                Forms\Components\DatePicker::make('created_from')
+                                    ->label('Dari Tanggal')
+                                    ->placeholder('Pilih Tanggal Mulai'),
+                                Forms\Components\DatePicker::make('created_until')
+                                    ->label('Sampai Tanggal')
+                                    ->placeholder('Pilih Tanggal Akhir'),
+                            ])
+                    ])
+                    ->columnSpan(2)
+                    ->query(function (Builder $query, array $data): Builder {
+                        return $query
+                            ->when(
+                                $data['created_from'],
+                                fn (Builder $query, $date): Builder => $query->whereDate('created_at', '>=', $date),
+                            )
+                            ->when(
+                                $data['created_until'],
+                                fn (Builder $query, $date): Builder => $query->whereDate('created_at', '<=', $date),
+                            );
+                    })
+                    ->indicateUsing(function (array $data): array {
+                        $indicators = [];
+                        if ($data['created_from'] ?? null) {
+                            $indicators[] = Tables\Filters\Indicator::make('Dari: ' . \Carbon\Carbon::parse($data['created_from'])->format('d M Y'))
+                                ->removeField('created_from');
+                        }
+                        if ($data['created_until'] ?? null) {
+                            $indicators[] = Tables\Filters\Indicator::make('Sampai: ' . \Carbon\Carbon::parse($data['created_until'])->format('d M Y'))
+                                ->removeField('created_until');
+                        }
+                        return $indicators;
+                    })
             ])
+            ->filtersFormColumns(2)
+            ->filtersTriggerAction(
+                fn (Tables\Actions\Action $action) => $action
+                    ->button()
+                    ->label('Filter Laporan')
+                    ->icon('heroicon-m-funnel')
+                    ->size('sm')
+                    ->color('gray')
+            )
             ->actions([
                 Tables\Actions\EditAction::make(),
             ])

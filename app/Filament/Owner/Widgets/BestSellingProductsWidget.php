@@ -46,7 +46,7 @@ class BestSellingProductsWidget extends BaseWidget
                     ->description(fn (Product $record): string => $record->category?->name ?? '-'),
                 Tables\Columns\TextColumn::make('total_sold')
                     ->label('Terjual')
-                    ->formatStateUsing(fn ($state) => ($state ?? 0) . ' Lusin')
+                    ->formatStateUsing(fn ($state) => ($state ?? 0) . ' Pcs')
                     ->sortable()
                     ->badge()
                     ->color(fn ($state) => ($state ?? 0) > 0 ? 'success' : 'gray'),

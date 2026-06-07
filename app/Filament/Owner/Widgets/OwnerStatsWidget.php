@@ -73,8 +73,8 @@ class OwnerStatsWidget extends BaseWidget
                 ->chart([3, 5, 2, 7, 4, 6, max($todayOrders, 1)])
                 ->color('info'),
 
-            Stat::make('Produk Terjual Bulan Ini', $thisMonthSold . ' Lusin')
-                ->description('Bulan lalu: ' . $lastMonthSold . ' Lusin')
+            Stat::make('Produk Terjual Bulan Ini', $thisMonthSold . ' Pcs')
+                ->description('Bulan lalu: ' . $lastMonthSold . ' Pcs')
                 ->descriptionIcon('heroicon-m-cube', IconPosition::Before)
                 ->chart([4, 6, 2, 8, 3, 7, max($thisMonthSold, 1)])
                 ->color('warning'),

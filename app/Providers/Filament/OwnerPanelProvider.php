@@ -41,7 +41,7 @@ class OwnerPanelProvider extends PanelProvider
             ])
             ->renderHook(
                 \Filament\View\PanelsRenderHook::BODY_START,
-                fn (): string => \Illuminate\Support\Facades\Blade::render('
+                fn(): string => \Illuminate\Support\Facades\Blade::render('
                      <style>
                         /* ═══════════════════════════════════════════════
                            SDM Pusat Kaos Kaki — Owner Executive Theme
@@ -67,7 +67,15 @@ class OwnerPanelProvider extends PanelProvider
                             box-shadow: 6px 0 40px rgba(12, 10, 9, 0.2) !important;
                             z-index: 30 !important;
                         }
-                        .fi-sidebar-header { padding: 1.75rem 1.5rem !important; }
+                        @media (min-width: 1024px) {
+                            .fi-sidebar {
+                                position: sticky !important;
+                            }
+                        }
+                        .fi-sidebar-header { 
+                            background: transparent !important;
+                            padding: 1.75rem 1.5rem !important; 
+                        }
                         .fi-sidebar-header h1 { 
                             font-weight: 900 !important; 
                             letter-spacing: 0.12em !important; 
@@ -132,20 +140,11 @@ class OwnerPanelProvider extends PanelProvider
                         .fi-page:has(.owner-dark-banner) .fi-header {
                             display: none !important;
                         }
+                        .fi-page:has(.owner-dark-banner) {
+                            padding-top: 2rem !important;
+                        }
                         /* Tighten dashboard widget gaps — only target the widget grid, not structural flex */
                         .fi-page:has(.owner-dark-banner) .fi-dashboard-page > section > div > div > .grid { gap: 1rem !important; }
-
-                        /* === Layout & Sidebar Shift Fixes === */
-                        @media (min-width: 1024px) {
-                            /* When sidebar is open */
-                            .fi-main-ctn.fi-main-ctn-sidebar-open {
-                                padding-inline-start: 16rem !important;
-                            }
-                            /* When sidebar is collapsed */
-                            .fi-main-ctn:not(.fi-main-ctn-sidebar-open) {
-                                padding-inline-start: 5rem !important;
-                            }
-                        }
 
 
                         /* === Premium Cards (exclude dark banners) === */
@@ -202,18 +201,51 @@ class OwnerPanelProvider extends PanelProvider
                         }
 
                         /* === Tables === */
+                        .fi-ta-content {
+                            border-radius: 1.25rem !important;
+                            overflow: hidden !important;
+                            border: 1px solid rgba(231, 229, 228, 0.6) !important;
+                        }
+                        .fi-ta-header {
+                            background: rgba(255, 255, 255, 0.5) !important;
+                            border-bottom: 1px solid rgba(231, 229, 228, 0.6) !important;
+                            padding: 1.25rem !important;
+                        }
+                        .fi-ta-table thead {
+                            background: rgba(250, 249, 246, 0.8) !important;
+                        }
                         .fi-ta-table thead th {
                             font-size: 0.75rem !important;
                             text-transform: uppercase !important;
                             letter-spacing: 0.06em !important;
                             font-weight: 800 !important;
                             color: #78716C !important;
+                            padding-top: 1rem !important;
+                            padding-bottom: 1rem !important;
                         }
                         .fi-ta-table tbody tr {
                             transition: background-color 0.15s ease !important;
                         }
                         .fi-ta-table tbody tr:hover {
                             background-color: rgba(245, 158, 11, 0.03) !important;
+                        }
+                        .fi-ta-table tbody td {
+                            padding-top: 1rem !important;
+                            padding-bottom: 1rem !important;
+                        }
+                        /* Custom scrollbar for horizontal table scrolling */
+                        .fi-ta-content::-webkit-scrollbar {
+                            height: 6px;
+                        }
+                        .fi-ta-content::-webkit-scrollbar-track {
+                            background: rgba(0, 0, 0, 0.02);
+                        }
+                        .fi-ta-content::-webkit-scrollbar-thumb {
+                            background: rgba(245, 158, 11, 0.25);
+                            border-radius: 3px;
+                        }
+                        .fi-ta-content::-webkit-scrollbar-thumb:hover {
+                            background: rgba(245, 158, 11, 0.45);
                         }
 
                         /* === Logout Button === */
@@ -266,72 +298,10 @@ class OwnerPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ])
-            ->renderHook(
-                \Filament\View\PanelsRenderHook::TOPBAR_START,
-                function (): string {
-                    $monthRevenue = \App\Models\Order::where('payment_status', 'paid')
-                        ->whereMonth('created_at', now()->month)
-                        ->whereYear('created_at', now()->year)
-                        ->sum('total_price');
-                    $todayRevenue = \App\Models\Order::where('payment_status', 'paid')
-                        ->whereDate('created_at', today())
-                        ->sum('total_price');
-                    $monthOrders = \App\Models\Order::whereMonth('created_at', now()->month)
-                        ->whereYear('created_at', now()->year)
-                        ->count();
-                    $todayOrders = \App\Models\Order::whereDate('created_at', today())->count();
-                    $totalProducts = \App\Models\Product::count();
-                    $lowStock = \App\Models\Product::where('stock', '<=', 5)->where('stock', '>', 0)->count();
-                    $outOfStock = \App\Models\Product::where('stock', '<=', 0)->count();
-                    $pendingOrders = \App\Models\Order::where('status', 'pending')->count();
 
-                    $items = [
-                        ['icon' => '💰', 'label' => 'Pendapatan Bulan Ini', 'value' => 'Rp ' . number_format($monthRevenue, 0, ',', '.'), 'color' => '#F59E0B'],
-                        ['icon' => '📊', 'label' => 'Hari Ini', 'value' => 'Rp ' . number_format($todayRevenue, 0, ',', '.'), 'color' => '#34D399'],
-                        ['icon' => '🛒', 'label' => 'Transaksi Bulan Ini', 'value' => $monthOrders . ' pesanan', 'color' => '#60A5FA'],
-                        ['icon' => '📦', 'label' => 'Pesanan Hari Ini', 'value' => $todayOrders . ' pesanan', 'color' => '#A78BFA'],
-                        ['icon' => '🧦', 'label' => 'Total Produk', 'value' => $totalProducts . ' item', 'color' => '#F472B6'],
-                        ['icon' => '⚠️', 'label' => 'Stok Menipis', 'value' => $lowStock . ' produk', 'color' => '#FBBF24'],
-                        ['icon' => '🔴', 'label' => 'Stok Habis', 'value' => $outOfStock . ' produk', 'color' => '#F87171'],
-                        ['icon' => '⏳', 'label' => 'Menunggu Diproses', 'value' => $pendingOrders . ' pesanan', 'color' => '#FB923C'],
-                    ];
-
-                    $tickerHtml = '';
-                    // Duplicate items for seamless loop
-                    foreach ([1, 2] as $loop) {
-                        foreach ($items as $item) {
-                            $tickerHtml .= '<span style="display:inline-flex; align-items:center; gap:0.5rem; padding:0 1.75rem; white-space:nowrap;">'
-                                . '<span style="font-size:0.8rem;">' . $item['icon'] . '</span>'
-                                . '<span style="font-size:0.7rem; font-weight:600; color:#78716C; letter-spacing:0.03em;">' . $item['label'] . '</span>'
-                                . '<span style="font-size:0.75rem; font-weight:800; color:' . $item['color'] . ';">' . $item['value'] . '</span>'
-                                . '</span>'
-                                . '<span style="color:rgba(217,119,6,0.25); font-size:0.6rem; padding:0 0.25rem;">◆</span>';
-                        }
-                    }
-
-                    return '
-                        <div class="sdm-owner-ticker" style="flex:1; overflow:hidden; margin:0 1rem; position:relative; height:2rem; display:flex; align-items:center;">
-                            <div style="position:absolute; left:0; top:0; bottom:0; width:3rem; background:linear-gradient(to right, rgba(255,255,255,0.95), transparent); z-index:2; pointer-events:none;"></div>
-                            <div style="position:absolute; right:0; top:0; bottom:0; width:3rem; background:linear-gradient(to left, rgba(255,255,255,0.95), transparent); z-index:2; pointer-events:none;"></div>
-                            <div class="sdm-ticker-track" style="display:inline-flex; align-items:center; animation: sdm-ticker-scroll 45s linear infinite; white-space:nowrap;">
-                                ' . $tickerHtml . '
-                            </div>
-                        </div>
-                        <style>
-                            @keyframes sdm-ticker-scroll {
-                                0% { transform: translateX(0); }
-                                100% { transform: translateX(-50%); }
-                            }
-                            .sdm-owner-ticker:hover .sdm-ticker-track {
-                                animation-play-state: paused;
-                            }
-                        </style>
-                    ';
-                }
-            )
             ->renderHook(
                 \Filament\View\PanelsRenderHook::SIDEBAR_NAV_END,
-                fn (): string => \Illuminate\Support\Facades\Blade::render('
+                fn(): string => \Illuminate\Support\Facades\Blade::render('
                     <form method="POST" action="{{ filament()->getLogoutUrl() }}" class="px-4 mt-6 mb-4">
                         @csrf
                         <button type="submit" class="sdm-logout-btn">

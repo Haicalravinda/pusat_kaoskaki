@@ -43,7 +43,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->renderHook(
                 \Filament\View\PanelsRenderHook::BODY_START,
-                fn (): string => \Illuminate\Support\Facades\Blade::render('
+                fn(): string => \Illuminate\Support\Facades\Blade::render('
                      <style>
                         /* SDM Pusat Kaos Kaki — Premium Glassmorphic Admin Theme */
                         :root {
@@ -121,6 +121,9 @@ class AdminPanelProvider extends PanelProvider
                         /* Main Content */
                         /* Hide the default page heading ONLY on dashboard (which has sdm-dark-banner) */
                         .fi-page:has(.sdm-dark-banner) .fi-header { display: none !important; }
+                        .fi-page:has(.sdm-dark-banner) {
+                            padding-top: 2rem !important;
+                        }
                         .fi-header-heading { 
                             font-weight: 900 !important; 
                             font-size: 1.85rem !important; 
@@ -129,18 +132,6 @@ class AdminPanelProvider extends PanelProvider
                         }
                         /* Tighter gap between widget rows on dashboard — only target the widget grid */
                         .fi-page:has(.sdm-dark-banner) .fi-dashboard-page > section > div > div > .grid { gap: 1rem !important; }
-
-                        /* === Layout & Sidebar Shift Fixes === */
-                        @media (min-width: 1024px) {
-                            /* When sidebar is open */
-                            .fi-main-ctn.fi-main-ctn-sidebar-open {
-                                padding-inline-start: 16rem !important;
-                            }
-                            /* When sidebar is collapsed */
-                            .fi-main-ctn:not(.fi-main-ctn-sidebar-open) {
-                                padding-inline-start: 5rem !important;
-                            }
-                        }
 
                         /* Premium White Glassmorphism Cards */
                         .fi-card:not(:has(.sdm-dark-banner)), .fi-section:not(:has(.sdm-dark-banner)) {
@@ -362,7 +353,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->renderHook(
                 \Filament\View\PanelsRenderHook::SIDEBAR_NAV_END,
-                fn (): string => \Illuminate\Support\Facades\Blade::render('
+                fn(): string => \Illuminate\Support\Facades\Blade::render('
                     <form method="POST" action="{{ filament()->getLogoutUrl() }}" class="px-4 mt-6 mb-4">
                         @csrf
                         <button type="submit" class="sdm-logout-btn">

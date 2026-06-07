@@ -157,7 +157,7 @@
                     </div>
                     <div class="grid grid-cols-2 gap-3.5">
                         <div>
-                            <label class="block text-[10px] font-black text-slate-500 tracking-widest uppercase mb-1.5">Jumlah (Lusin)</label>
+                            <label class="block text-[10px] font-black text-slate-500 tracking-widest uppercase mb-1.5">Jumlah (Pcs)</label>
                             <input type="number" x-model.number="form.qty" min="1" class="w-full bg-slate-50 border border-slate-200/80 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 rounded-xl px-4 py-3 text-xs md:text-sm font-black text-slate-800 outline-none transition-all">
                         </div>
                         <div>

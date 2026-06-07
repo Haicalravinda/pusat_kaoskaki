@@ -83,7 +83,7 @@
                         <div class="mt-6 pt-5 border-t border-slate-100/80 space-y-4">
                             <div class="flex items-center justify-between">
                                 <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Harga Grosir</span>
-                                <span class="text-base font-black text-slate-950 font-display">Rp {{ number_format($product->price, 0, ',', '.') }}<span class="text-xs font-normal text-slate-400">/lsn</span></span>
+                                <span class="text-base font-black text-slate-950 font-display">Rp {{ number_format($product->price, 0, ',', '.') }}<span class="text-xs font-normal text-slate-400">/pcs</span></span>
                             </div>
                             
                             <div class="flex items-center justify-between text-xs">
@@ -142,10 +142,10 @@
             <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
                 <div class="text-center lg:text-left space-y-3">
                     <span class="text-[10px] font-bold tracking-[0.3em] text-white uppercase bg-white/20 px-3 py-1 rounded-full inline-block">Promo Grosir</span>
-                    <h3 class="text-3xl md:text-4xl font-extrabold text-white font-display uppercase tracking-tight leading-tight">Beli 12 Lusin<br><span class="text-amber-300">Gratis 1 Lusin!</span></h3>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-white font-display uppercase tracking-tight leading-tight">Beli 12 Pcs<br><span class="text-amber-300">Gratis 1 Pcs!</span></h3>
                     <p class="text-sm text-white/80 font-light max-w-lg">Promo bundling besar-besaran untuk agen dan reseller. Berlaku kelipatan untuk semua jenis produk kaos kaki.</p>
                 </div>
-                <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20info%20promo%20beli%2012%20lusin%20gratis%201%20lusin" 
+                <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20info%20promo%20beli%2012%20pcs%20gratis%201%20pcs" 
                    target="_blank"
                    class="bg-white text-red-600 hover:bg-slate-900 hover:text-white px-8 py-4 rounded-xl font-bold text-[11px] uppercase tracking-wider transition-all hover:-translate-y-1 shadow-lg shrink-0 inline-flex items-center gap-2">
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>

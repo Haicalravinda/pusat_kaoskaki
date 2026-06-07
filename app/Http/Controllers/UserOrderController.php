@@ -85,4 +85,17 @@ class UserOrderController extends Controller
         }
         return response()->json(['success' => true]);
     }
+
+    /**
+     * Cetak/Unduh struk dalam bentuk PDF/Print.
+     */
+    public function receipt(Order $order)
+    {
+        // Pastikan pesanan milik user yang login, dan statusnya completed & paid
+        abort_if($order->user_id !== Auth::id(), 403);
+        abort_if($order->status !== 'completed' || $order->payment_status !== 'paid', 404);
+
+        $order->load(['items.product', 'cabang']);
+        return view('pages.receipt', compact('order'));
+    }
 }

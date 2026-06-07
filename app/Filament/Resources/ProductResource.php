@@ -68,7 +68,7 @@ class ProductResource extends Resource
                             ->default(0),
                         Forms\Components\TextInput::make('stock_unit')
                             ->label('Satuan Stok')
-                            ->placeholder('e.g. lusin, kodi, pcs')
+                            ->placeholder('e.g. pcs, pack, kodi')
                             ->default('pcs')
                             ->required(),
                         Forms\Components\Textarea::make('description')

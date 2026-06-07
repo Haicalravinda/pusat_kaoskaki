@@ -50,6 +50,7 @@ Route::middleware('auth')->group(function () {
     // My Orders
     Route::get('/pesanan-saya',         [UserOrderController::class, 'index'])->name('user.orders');
     Route::get('/pesanan-saya/{order}', [UserOrderController::class, 'show'])->name('user.orders.show');
+    Route::get('/pesanan-saya/{order}/receipt', [UserOrderController::class, 'receipt'])->name('user.orders.receipt');
 
     // Notifications (JSON API for navbar bell)
     Route::get('/api/user/notifications',           [UserOrderController::class, 'getNotifications'])->name('user.notifications');
