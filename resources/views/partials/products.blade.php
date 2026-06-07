@@ -1,5 +1,9 @@
+@php
+    $activeCategorySlugs = $products->pluck('category.slug')->unique()->filter()->values()->toArray();
+@endphp
+
 <!-- Products Section -->
-<section id="products" x-data="{ selectedCategory: 'all' }" class="py-20 md:py-28 bg-gradient-to-b from-slate-50 to-white overflow-hidden">
+<section id="products" x-data="{ selectedCategory: 'all', activeSlugs: {{ json_encode($activeCategorySlugs) }} }" class="py-20 md:py-28 bg-gradient-to-b from-slate-50 to-white overflow-hidden">
     <div class="px-6 md:px-16 mb-12 md:mb-16">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div class="space-y-3">
@@ -24,20 +28,20 @@
         <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
             <button 
                 @click="selectedCategory = 'all'" 
-                class="px-5 py-2.5 rounded-xl text-[10px] md:text-xs font-bold uppercase tracking-wider transition-all duration-300 border"
+                class="px-5 py-2.5 rounded-xl text-[10px] md:text-xs font-bold uppercase tracking-wider transition-all duration-300 border active:scale-95 cursor-pointer"
                 :class="selectedCategory === 'all' 
-                    ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-500/10' 
-                    : 'bg-white text-slate-600 border-slate-200/80 hover:border-blue-600 hover:text-blue-600'"
+                    ? 'bg-blue-brand text-white border-blue-brand shadow-lg shadow-blue-brand/20 scale-[1.02]' 
+                    : 'bg-white text-slate-600 border-slate-200/80 hover:border-blue-brand hover:text-blue-brand'"
             >
                 Semua Kategori
             </button>
             @foreach($categories as $category)
                 <button 
                     @click="selectedCategory = '{{ $category->slug }}'" 
-                    class="px-5 py-2.5 rounded-xl text-[10px] md:text-xs font-bold uppercase tracking-wider transition-all duration-300 border"
+                    class="px-5 py-2.5 rounded-xl text-[10px] md:text-xs font-bold uppercase tracking-wider transition-all duration-300 border active:scale-95 cursor-pointer"
                     :class="selectedCategory === '{{ $category->slug }}' 
-                        ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-500/10' 
-                        : 'bg-white text-slate-600 border-slate-200/80 hover:border-blue-600 hover:text-blue-600'"
+                        ? 'bg-blue-brand text-white border-blue-brand shadow-lg shadow-blue-brand/20 scale-[1.02]' 
+                        : 'bg-white text-slate-600 border-slate-200/80 hover:border-blue-brand hover:text-blue-brand'"
                 >
                     {{ $category->name }}
                 </button>
@@ -50,30 +54,28 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             @forelse($products as $i => $product)
                 <div x-show="selectedCategory === 'all' || selectedCategory === '{{ $product->category->slug ?? '' }}'"
-                     x-transition:enter="transition ease-out duration-300"
-                     x-transition:enter-start="opacity-0 scale-95"
-                     x-transition:enter-end="opacity-100 scale-100"
+                     x-transition.duration.300ms
                      class="card-product group border border-slate-200/60 bg-white rounded-2xl overflow-hidden shadow-[0_4px_20px_rgba(15,23,42,0.02)] hover:shadow-[0_12px_30px_rgba(15,23,42,0.06)] hover:-translate-y-1 transition-all duration-300 flex flex-col h-full" 
                      style="animation-delay: {{ $i * 0.08 }}s">
                     <!-- Product Image -->
                     <div class="relative h-52 overflow-hidden bg-slate-50 border-b border-slate-100 flex-shrink-0">
                         @if($product->image)
                             <!-- For external URLs (Unsplash) or local storage -->
-                            <img src="{{ Str::startsWith($product->image, 'http') ? $product->image : asset('storage/' . $product->image) }}" alt="{{ $product->name }}" width="300" height="208" loading="lazy" class="w-full h-full object-cover group-hover:scale-104 transition-transform duration-700">
+                            <img src="{{ Str::startsWith($product->image, 'http') ? $product->image : asset('storage/' . $product->image) }}" alt="{{ $product->name }}" width="300" height="208" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                         @else
-                            <div class="w-full h-full flex items-center justify-center text-slate-300">
+                            <div class="w-full h-full flex items-center justify-center text-slate-300 bg-slate-50/50">
                                 <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                             </div>
                         @endif
                         <div class="absolute top-4 left-4">
-                            <span class="text-[9px] font-bold uppercase tracking-wider bg-slate-900/90 text-white px-2.5 py-1 rounded-md shadow-sm">{{ $product->category->name ?? 'Kaos Kaki' }}</span>
+                            <span class="text-[9px] font-extrabold uppercase tracking-wider bg-primary/95 text-white px-3 py-1 rounded-lg border border-white/10 backdrop-blur-md shadow-sm">{{ $product->category->name ?? 'Kaos Kaki' }}</span>
                         </div>
                     </div>
                     
                     <div class="p-6 flex flex-col flex-grow justify-between">
                         <!-- Info -->
                         <div class="space-y-2">
-                            <h3 class="text-base font-bold text-slate-800 font-display tracking-tight leading-snug group-hover:text-blue-600 transition-colors line-clamp-2">{{ $product->name }}</h3>
+                            <h3 class="text-base font-bold text-slate-800 font-display tracking-tight leading-snug group-hover:text-blue-brand transition-colors line-clamp-2">{{ $product->name }}</h3>
                             <p class="text-xs text-slate-500 font-normal leading-relaxed line-clamp-2">{{ $product->description }}</p>
                         </div>
                         
@@ -96,7 +98,7 @@
                             <!-- CTA Button -->
                             @if($product->stock > 0)
                                 <a href="{{ route('checkout.show', $product->id) }}" 
-                                   class="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200">
+                                   class="w-full flex items-center justify-center gap-2 bg-blue-brand hover:bg-blue-brand/90 hover:shadow-lg hover:shadow-blue-brand/20 active:scale-98 text-white py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-200">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
                                     Pesan Sekarang
                                 </a>
@@ -117,6 +119,16 @@
                     <p class="text-sm text-slate-500 font-medium">Belum ada produk kaos kaki yang tersedia saat ini.</p>
                 </div>
             @endforelse
+
+            <!-- No Products Found in Category Fallback -->
+            <div x-show="selectedCategory !== 'all' && !activeSlugs.includes(selectedCategory)" 
+                 x-cloak
+                 class="col-span-full text-center py-16 space-y-4">
+                <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto text-slate-400">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                </div>
+                <p class="text-sm text-slate-500 font-medium">Belum ada produk kaos kaki di kategori ini.</p>
+            </div>
         </div>
     </div>
 

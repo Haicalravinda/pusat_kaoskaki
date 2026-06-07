@@ -40,7 +40,7 @@ class ProductResource extends Resource
                             ->required()
                             ->maxLength(255)
                             ->live(onBlur: true)
-                            ->afterStateUpdated(fn (string $operation, $state, Forms\Set $set) => $operation === 'create' ? $set('slug', \Illuminate\Support\Str::slug($state)) : null),
+                            ->afterStateUpdated(fn ($state, Forms\Set $set) => $set('slug', \Illuminate\Support\Str::slug($state))),
                         Forms\Components\TextInput::make('slug')
                             ->disabled()
                             ->dehydrated()
@@ -48,8 +48,12 @@ class ProductResource extends Resource
                         Forms\Components\TextInput::make('price')
                             ->label('Harga Jual')
                             ->required()
-                            ->numeric()
-                            ->prefix('Rp'),
+                            ->prefix('Rp')
+                            ->formatStateUsing(fn ($state) => $state !== null ? number_format((float) $state, 0, ',', '.') : null)
+                            ->dehydrateStateUsing(fn ($state) => $state !== null && $state !== '' ? (float) preg_replace('/[^\d]/', '', $state) : null)
+                            ->extraInputAttributes([
+                                'x-mask:dynamic' => '$money($input, \',\', \'.\', 0)',
+                            ]),
                         Forms\Components\TextInput::make('roast_level')
                             ->label('Ukuran / Varian')
                             ->placeholder('e.g. All Size, S-M, L-XL'),

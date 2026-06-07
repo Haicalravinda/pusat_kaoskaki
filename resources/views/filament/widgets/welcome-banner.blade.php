@@ -8,7 +8,7 @@
         {{-- Pattern --}}
         <div style="position:absolute; inset:0; z-index:0; opacity:0.03; background-image:url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=');"></div>
 
-        <div style="position:relative; z-index:10; padding:3rem 3.5rem; display:flex; flex-direction:row; justify-content:space-between; align-items:center; gap:2.5rem;">
+        <div style="position:relative; z-index:10; padding:3.5rem 4rem; display:flex; flex-direction:row; justify-content:space-between; align-items:center; gap:3rem;">
             {{-- Left Side: Text and Grid Stats --}}
             <div style="flex:1;">
                 {{-- Status Badge Row with Live Clock --}}
@@ -20,23 +20,49 @@
                         </span>
                         <span style="font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.22em; color:rgba(147,197,253,0.95);">SDM Pusat Kaos Kaki • Sistem Manajemen Terpadu</span>
                     </div>
-                    <span id="realtime-admin-clock" style="font-size:0.8rem; font-weight:800; color:#00C9FF; letter-spacing:0.02em;">
+                    <span x-data="{
+                        time: '--:--:-- WIB',
+                        updateClock() {
+                            const now = new Date();
+                            const options = {
+                                timeZone: 'Asia/Jakarta',
+                                weekday: 'long',
+                                year: 'numeric',
+                                month: 'long',
+                                day: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit',
+                                second: '2-digit',
+                                hour12: false
+                            };
+                            try {
+                                const formatter = new Intl.DateTimeFormat('id-ID', options);
+                                let formatted = formatter.format(now).replace(/pukul\s/g, '').replace(/,/g, '');
+                                this.time = formatted + ' WIB';
+                            } catch (e) {
+                                console.error(e);
+                            }
+                        }
+                    }"
+                    x-init="updateClock(); setInterval(() => updateClock(), 1000)"
+                    x-text="time"
+                    style="font-size:0.9rem; font-weight:800; color:#00C9FF; letter-spacing:0.02em;">
                         --:--:-- WIB
                     </span>
                 </div>
 
                 {{-- Heading --}}
-                <div style="margin-bottom:2.5rem;">
-                    <h1 style="font-size:2.5rem; font-weight:900; color:#ffffff; line-height:1.25; margin:0 0 0.75rem 0; letter-spacing:-0.03em;">
+                <div style="margin-bottom:3rem;">
+                    <h1 style="font-size:3rem; font-weight:900; color:#ffffff; line-height:1.2; margin:0 0 1rem 0; letter-spacing:-0.03em;">
                         Selamat Datang, <span style="color:#00C9FF; background: linear-gradient(to right, #00C9FF, #92FE9D); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Tim Administrator</span> 👋
                     </h1>
-                    <p style="color:#94A3B8; font-size:0.95rem; font-weight:300; line-height:1.7; max-width:700px; margin:0;">
+                    <p style="color:#94A3B8; font-size:1.1rem; font-weight:300; line-height:1.7; max-width:800px; margin:0;">
                         Pantau kinerja bisnis Anda hari ini. Kelola inventaris, kelola pengiriman, dan pastikan kepuasan setiap pelanggan setia SDM Pusat Kaos Kaki.
                     </p>
                 </div>
 
                 {{-- Stats Grid --}}
-                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1.25rem;">
+                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem;">
                     {{-- Total Produk --}}
                     <div style="padding:1.25rem 1.5rem; background:linear-gradient(135deg, rgba(25,118,210,0.15), rgba(25,118,210,0.05)); border:1px solid rgba(25,118,210,0.2); border-radius:1.25rem; display:flex; flex-direction:column; justify-content:center;">
                         <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
@@ -45,7 +71,7 @@
                             </div>
                             <span style="font-size:0.65rem; color:#93c5fd; text-transform:uppercase; letter-spacing:0.12em; font-weight:700;">Total Produk</span>
                         </div>
-                        <p style="font-size:1.75rem; font-weight:900; color:#ffffff; margin:0; line-height:1.2;">{{ \App\Models\Product::count() }}</p>
+                        <p style="font-size:2.25rem; font-weight:900; color:#ffffff; margin:0; line-height:1.2;">{{ \App\Models\Product::count() }}</p>
                     </div>
 
                     {{-- Kategori --}}
@@ -56,7 +82,7 @@
                             </div>
                             <span style="font-size:0.65rem; color:#ddd6fe; text-transform:uppercase; letter-spacing:0.12em; font-weight:700;">Kategori</span>
                         </div>
-                        <p style="font-size:1.75rem; font-weight:900; color:#ffffff; margin:0; line-height:1.2;">{{ \App\Models\Category::count() }}</p>
+                        <p style="font-size:2.25rem; font-weight:900; color:#ffffff; margin:0; line-height:1.2;">{{ \App\Models\Category::count() }}</p>
                     </div>
 
                     {{-- Pesanan Aktif --}}
@@ -67,21 +93,21 @@
                             </div>
                             <span style="font-size:0.65rem; color:#a7f3d0; text-transform:uppercase; letter-spacing:0.12em; font-weight:700;">Pesanan Aktif</span>
                         </div>
-                        <p style="font-size:1.75rem; font-weight:900; color:#ffffff; margin:0; line-height:1.2;">{{ \App\Models\Order::whereNotIn('status', ['completed', 'cancelled'])->count() }}</p>
+                        <p style="font-size:2.25rem; font-weight:900; color:#ffffff; margin:0; line-height:1.2;">{{ \App\Models\Order::whereNotIn('status', ['completed', 'cancelled'])->count() }}</p>
                     </div>
                 </div>
             </div>
 
             {{-- Right Side: Beautiful Logo/Branding Avatar --}}
-            <div class="hidden-mobile" style="display:flex; justify-content:center; align-items:center; width:220px; height:220px; position:relative;">
+            <div class="hidden-mobile" style="display:flex; justify-content:center; align-items:center; width:260px; height:260px; position:relative;">
                 {{-- Glow --}}
-                <div style="position:absolute; inset:0; background:radial-gradient(circle, rgba(0,201,255,0.3) 0%, transparent 70%); filter:blur(20px); animation:pulse 3s infinite;"></div>
+                <div style="position:absolute; inset:0; background:radial-gradient(circle, rgba(0,201,255,0.3) 0%, transparent 70%); filter:blur(25px); animation:pulse 3s infinite;"></div>
                 {{-- Glass circle --}}
-                <div style="position:relative; width:170px; height:170px; background:rgba(255,255,255,0.06); backdrop-filter:blur(15px); border:1px solid rgba(255,255,255,0.15); border-radius:2.25rem; box-shadow:0 20px 40px rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center; transform:rotate(4deg);">
+                <div style="position:relative; width:200px; height:200px; background:rgba(255,255,255,0.06); backdrop-filter:blur(15px); border:1px solid rgba(255,255,255,0.15); border-radius:3rem; box-shadow:0 25px 50px rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center; transform:rotate(4deg);">
                     @if(file_exists(public_path('images/logo_sdm.png')))
-                        <img src="{{ asset('images/logo_sdm.png') }}" style="width:110px; height:110px; object-fit:contain; filter:drop-shadow(0 10px 15px rgba(0,0,0,0.5));" alt="Logo">
+                        <img src="{{ asset('images/logo_sdm.png') }}" style="width:130px; height:130px; object-fit:contain; filter:drop-shadow(0 15px 20px rgba(0,0,0,0.5));" alt="Logo">
                     @else
-                        <svg style="width:70px; height:70px; color:rgba(255,255,255,0.85);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                        <svg style="width:90px; height:90px; color:rgba(255,255,255,0.85);" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
                     @endif
                 </div>
             </div>
@@ -110,39 +136,5 @@
         }
     </style>
 
-    <script>
-        (function() {
-            function updateAdminClock() {
-                const el = document.getElementById('realtime-admin-clock');
-                if (!el) return;
 
-                const now = new Date();
-                const options = {
-                    timeZone: 'Asia/Jakarta',
-                    weekday: 'long',
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit',
-                    hour12: false
-                };
-
-                try {
-                    const formatter = new Intl.DateTimeFormat('id-ID', options);
-                    let formatted = formatter.format(now).replace(/pukul\s/g, '').replace(/,/g, '');
-                    el.textContent = formatted + ' WIB';
-                } catch (e) {
-                    console.error(e);
-                }
-            }
-
-            updateAdminClock();
-            setInterval(updateAdminClock, 1000);
-
-            // Support Livewire navigation
-            document.addEventListener('livewire:navigated', updateAdminClock);
-        })();
-    </script>
 </x-filament-widgets::widget>

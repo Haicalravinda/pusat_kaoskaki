@@ -1,45 +1,52 @@
 <x-filament-widgets::widget>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem;">
         <!-- Tambah Produk -->
-        <a href="{{ \App\Filament\Resources\ProductResource::getUrl('create') }}" class="group relative bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 border border-slate-100 overflow-hidden">
-            <div class="absolute top-0 right-0 p-3 opacity-5 group-hover:opacity-10 transition-opacity">
-                <x-heroicon-o-cube class="w-16 h-16 text-blue-900" />
+        <a href="{{ \App\Filament\Resources\ProductResource::getUrl('create') }}" class="group" style="position:relative; background:white; padding:1.25rem 1.5rem; border-radius:1rem; border:1px solid #f1f5f9; box-shadow:0 1px 3px rgba(0,0,0,0.04); overflow:hidden; text-decoration:none; transition:all 0.3s ease;">
+            <div style="position:absolute; top:0; right:0; padding:0.75rem; opacity:0.04;">
+                <x-heroicon-o-cube class="w-14 h-14 text-blue-900" />
             </div>
-            <div class="relative z-10">
-                <div class="w-11 h-11 bg-blue-50 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                    <x-heroicon-o-plus class="w-5 h-5 text-blue-600" />
+            <div style="position:relative; z-index:10;">
+                <div style="width:2.5rem; height:2.5rem; background:#eff6ff; border-radius:0.75rem; display:flex; align-items:center; justify-content:center; margin-bottom:0.75rem;">
+                    <x-heroicon-o-plus class="w-4 h-4 text-blue-600" />
                 </div>
-                <h3 class="text-sm font-bold text-slate-800 mb-1">Tambah Produk</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">Tambahkan kaos kaki baru ke katalog.</p>
+                <h3 style="font-size:0.85rem; font-weight:700; color:#1e293b; margin:0 0 0.2rem 0;">Tambah Produk</h3>
+                <p style="font-size:0.7rem; color:#94a3b8; margin:0; line-height:1.4;">Tambahkan kaos kaki baru ke katalog.</p>
             </div>
         </a>
 
         <!-- Monitor Pesanan -->
-        <a href="{{ \App\Filament\Resources\OrderResource::getUrl('index') }}" class="group relative bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 border border-slate-100 overflow-hidden">
-            <div class="absolute top-0 right-0 p-3 opacity-5 group-hover:opacity-10 transition-opacity">
-                <x-heroicon-o-shopping-bag class="w-16 h-16 text-amber-900" />
+        <a href="{{ \App\Filament\Resources\OrderResource::getUrl('index') }}" class="group" style="position:relative; background:white; padding:1.25rem 1.5rem; border-radius:1rem; border:1px solid #f1f5f9; box-shadow:0 1px 3px rgba(0,0,0,0.04); overflow:hidden; text-decoration:none; transition:all 0.3s ease;">
+            <div style="position:absolute; top:0; right:0; padding:0.75rem; opacity:0.04;">
+                <x-heroicon-o-shopping-bag class="w-14 h-14 text-amber-900" />
             </div>
-            <div class="relative z-10">
-                <div class="w-11 h-11 bg-amber-50 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                    <x-heroicon-o-shopping-bag class="w-5 h-5 text-amber-600" />
+            <div style="position:relative; z-index:10;">
+                <div style="width:2.5rem; height:2.5rem; background:#fffbeb; border-radius:0.75rem; display:flex; align-items:center; justify-content:center; margin-bottom:0.75rem;">
+                    <x-heroicon-o-shopping-bag class="w-4 h-4 text-amber-600" />
                 </div>
-                <h3 class="text-sm font-bold text-slate-800 mb-1">Monitor Pesanan</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">Pantau pesanan pelanggan realtime.</p>
+                <h3 style="font-size:0.85rem; font-weight:700; color:#1e293b; margin:0 0 0.2rem 0;">Monitor Pesanan</h3>
+                <p style="font-size:0.7rem; color:#94a3b8; margin:0; line-height:1.4;">Pantau pesanan pelanggan realtime.</p>
             </div>
         </a>
 
         <!-- Kategori -->
-        <a href="{{ \App\Filament\Resources\CategoryResource::getUrl('index') }}" class="group relative bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 border border-slate-100 overflow-hidden">
-            <div class="absolute top-0 right-0 p-3 opacity-5 group-hover:opacity-10 transition-opacity">
-                <x-heroicon-o-tag class="w-16 h-16 text-purple-900" />
+        <a href="{{ \App\Filament\Resources\CategoryResource::getUrl('index') }}" class="group" style="position:relative; background:white; padding:1.25rem 1.5rem; border-radius:1rem; border:1px solid #f1f5f9; box-shadow:0 1px 3px rgba(0,0,0,0.04); overflow:hidden; text-decoration:none; transition:all 0.3s ease;">
+            <div style="position:absolute; top:0; right:0; padding:0.75rem; opacity:0.04;">
+                <x-heroicon-o-tag class="w-14 h-14 text-purple-900" />
             </div>
-            <div class="relative z-10">
-                <div class="w-11 h-11 bg-purple-50 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                    <x-heroicon-o-tag class="w-5 h-5 text-purple-600" />
+            <div style="position:relative; z-index:10;">
+                <div style="width:2.5rem; height:2.5rem; background:#faf5ff; border-radius:0.75rem; display:flex; align-items:center; justify-content:center; margin-bottom:0.75rem;">
+                    <x-heroicon-o-tag class="w-4 h-4 text-purple-600" />
                 </div>
-                <h3 class="text-sm font-bold text-slate-800 mb-1">Kategori</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">Kelola kategori produk kaos kaki.</p>
+                <h3 style="font-size:0.85rem; font-weight:700; color:#1e293b; margin:0 0 0.2rem 0;">Kategori</h3>
+                <p style="font-size:0.7rem; color:#94a3b8; margin:0; line-height:1.4;">Kelola kategori produk kaos kaki.</p>
             </div>
         </a>
     </div>
+
+    <style>
+        .group[style*="background:white"]:hover {
+            box-shadow: 0 8px 25px -5px rgba(15,23,42,0.08) !important;
+            transform: translateY(-2px);
+        }
+    </style>
 </x-filament-widgets::widget>

@@ -65,6 +65,7 @@ class OwnerPanelProvider extends PanelProvider
                             background: linear-gradient(180deg, #0C0A09 0%, #1C1917 50%, #292524 100%) !important;
                             border-right: 1px solid rgba(245, 158, 11, 0.1) !important;
                             box-shadow: 6px 0 40px rgba(12, 10, 9, 0.2) !important;
+                            z-index: 30 !important;
                         }
                         .fi-sidebar-header { padding: 1.75rem 1.5rem !important; }
                         .fi-sidebar-header h1 { 
@@ -120,7 +121,6 @@ class OwnerPanelProvider extends PanelProvider
                         }
 
                         /* === Main Content === */
-                        .fi-main { padding: 2rem !important; }
                         .fi-header-heading { 
                             font-weight: 900 !important; 
                             font-size: 1.85rem !important; 
@@ -128,13 +128,25 @@ class OwnerPanelProvider extends PanelProvider
                             color: #1C1917 !important;
                         }
 
-                        /* Hide header on dashboard page */
+                        /* Hide header on dashboard page only */
                         .fi-page:has(.owner-dark-banner) .fi-header {
                             display: none !important;
                         }
-                        .fi-page:has(.owner-dark-banner) {
-                            margin-top: -1.5rem !important;
+                        /* Tighten dashboard widget gaps — only target the widget grid, not structural flex */
+                        .fi-page:has(.owner-dark-banner) .fi-dashboard-page > section > div > div > .grid { gap: 1rem !important; }
+
+                        /* === Layout & Sidebar Shift Fixes === */
+                        @media (min-width: 1024px) {
+                            /* When sidebar is open */
+                            .fi-main-ctn.fi-main-ctn-sidebar-open {
+                                padding-inline-start: 16rem !important;
+                            }
+                            /* When sidebar is collapsed */
+                            .fi-main-ctn:not(.fi-main-ctn-sidebar-open) {
+                                padding-inline-start: 5rem !important;
+                            }
                         }
+
 
                         /* === Premium Cards (exclude dark banners) === */
                         .fi-card:not(:has(.owner-dark-banner)), .fi-section:not(:has(.owner-dark-banner)) {
@@ -254,6 +266,69 @@ class OwnerPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ])
+            ->renderHook(
+                \Filament\View\PanelsRenderHook::TOPBAR_START,
+                function (): string {
+                    $monthRevenue = \App\Models\Order::where('payment_status', 'paid')
+                        ->whereMonth('created_at', now()->month)
+                        ->whereYear('created_at', now()->year)
+                        ->sum('total_price');
+                    $todayRevenue = \App\Models\Order::where('payment_status', 'paid')
+                        ->whereDate('created_at', today())
+                        ->sum('total_price');
+                    $monthOrders = \App\Models\Order::whereMonth('created_at', now()->month)
+                        ->whereYear('created_at', now()->year)
+                        ->count();
+                    $todayOrders = \App\Models\Order::whereDate('created_at', today())->count();
+                    $totalProducts = \App\Models\Product::count();
+                    $lowStock = \App\Models\Product::where('stock', '<=', 5)->where('stock', '>', 0)->count();
+                    $outOfStock = \App\Models\Product::where('stock', '<=', 0)->count();
+                    $pendingOrders = \App\Models\Order::where('status', 'pending')->count();
+
+                    $items = [
+                        ['icon' => '💰', 'label' => 'Pendapatan Bulan Ini', 'value' => 'Rp ' . number_format($monthRevenue, 0, ',', '.'), 'color' => '#F59E0B'],
+                        ['icon' => '📊', 'label' => 'Hari Ini', 'value' => 'Rp ' . number_format($todayRevenue, 0, ',', '.'), 'color' => '#34D399'],
+                        ['icon' => '🛒', 'label' => 'Transaksi Bulan Ini', 'value' => $monthOrders . ' pesanan', 'color' => '#60A5FA'],
+                        ['icon' => '📦', 'label' => 'Pesanan Hari Ini', 'value' => $todayOrders . ' pesanan', 'color' => '#A78BFA'],
+                        ['icon' => '🧦', 'label' => 'Total Produk', 'value' => $totalProducts . ' item', 'color' => '#F472B6'],
+                        ['icon' => '⚠️', 'label' => 'Stok Menipis', 'value' => $lowStock . ' produk', 'color' => '#FBBF24'],
+                        ['icon' => '🔴', 'label' => 'Stok Habis', 'value' => $outOfStock . ' produk', 'color' => '#F87171'],
+                        ['icon' => '⏳', 'label' => 'Menunggu Diproses', 'value' => $pendingOrders . ' pesanan', 'color' => '#FB923C'],
+                    ];
+
+                    $tickerHtml = '';
+                    // Duplicate items for seamless loop
+                    foreach ([1, 2] as $loop) {
+                        foreach ($items as $item) {
+                            $tickerHtml .= '<span style="display:inline-flex; align-items:center; gap:0.5rem; padding:0 1.75rem; white-space:nowrap;">'
+                                . '<span style="font-size:0.8rem;">' . $item['icon'] . '</span>'
+                                . '<span style="font-size:0.7rem; font-weight:600; color:#78716C; letter-spacing:0.03em;">' . $item['label'] . '</span>'
+                                . '<span style="font-size:0.75rem; font-weight:800; color:' . $item['color'] . ';">' . $item['value'] . '</span>'
+                                . '</span>'
+                                . '<span style="color:rgba(217,119,6,0.25); font-size:0.6rem; padding:0 0.25rem;">◆</span>';
+                        }
+                    }
+
+                    return '
+                        <div class="sdm-owner-ticker" style="flex:1; overflow:hidden; margin:0 1rem; position:relative; height:2rem; display:flex; align-items:center;">
+                            <div style="position:absolute; left:0; top:0; bottom:0; width:3rem; background:linear-gradient(to right, rgba(255,255,255,0.95), transparent); z-index:2; pointer-events:none;"></div>
+                            <div style="position:absolute; right:0; top:0; bottom:0; width:3rem; background:linear-gradient(to left, rgba(255,255,255,0.95), transparent); z-index:2; pointer-events:none;"></div>
+                            <div class="sdm-ticker-track" style="display:inline-flex; align-items:center; animation: sdm-ticker-scroll 45s linear infinite; white-space:nowrap;">
+                                ' . $tickerHtml . '
+                            </div>
+                        </div>
+                        <style>
+                            @keyframes sdm-ticker-scroll {
+                                0% { transform: translateX(0); }
+                                100% { transform: translateX(-50%); }
+                            }
+                            .sdm-owner-ticker:hover .sdm-ticker-track {
+                                animation-play-state: paused;
+                            }
+                        </style>
+                    ';
+                }
+            )
             ->renderHook(
                 \Filament\View\PanelsRenderHook::SIDEBAR_NAV_END,
                 fn (): string => \Illuminate\Support\Facades\Blade::render('

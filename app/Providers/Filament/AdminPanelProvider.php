@@ -65,6 +65,7 @@ class AdminPanelProvider extends PanelProvider
                             background: linear-gradient(180deg, #070B19 0%, #101B37 100%) !important;
                             border-right: none !important;
                             box-shadow: 6px 0 35px rgba(7, 11, 25, 0.15) !important;
+                            z-index: 30 !important;
                         }
                         .fi-sidebar-header { padding: 1.75rem 1.5rem !important; }
                         .fi-sidebar-header h1 { 
@@ -118,12 +119,27 @@ class AdminPanelProvider extends PanelProvider
                         }
 
                         /* Main Content */
-                        .fi-main { padding: 2rem !important; }
+                        /* Hide the default page heading ONLY on dashboard (which has sdm-dark-banner) */
+                        .fi-page:has(.sdm-dark-banner) .fi-header { display: none !important; }
                         .fi-header-heading { 
                             font-weight: 900 !important; 
                             font-size: 1.85rem !important; 
                             letter-spacing: -0.03em !important;
                             color: #0A1128 !important;
+                        }
+                        /* Tighter gap between widget rows on dashboard — only target the widget grid */
+                        .fi-page:has(.sdm-dark-banner) .fi-dashboard-page > section > div > div > .grid { gap: 1rem !important; }
+
+                        /* === Layout & Sidebar Shift Fixes === */
+                        @media (min-width: 1024px) {
+                            /* When sidebar is open */
+                            .fi-main-ctn.fi-main-ctn-sidebar-open {
+                                padding-inline-start: 16rem !important;
+                            }
+                            /* When sidebar is collapsed */
+                            .fi-main-ctn:not(.fi-main-ctn-sidebar-open) {
+                                padding-inline-start: 5rem !important;
+                            }
                         }
 
                         /* Premium White Glassmorphism Cards */
@@ -322,14 +338,12 @@ class AdminPanelProvider extends PanelProvider
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
-                Pages\Dashboard::class,
+                \App\Filament\Pages\Dashboard::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
                 \App\Filament\Widgets\WelcomeBanner::class,
-                \App\Filament\Widgets\StatsOverview::class,
                 \App\Filament\Widgets\QuickActions::class,
-
                 \App\Filament\Widgets\RecentOrdersWidget::class,
             ])
             ->middleware([

@@ -6,13 +6,15 @@ use Filament\Pages\Dashboard as BaseDashboard;
 
 class Dashboard extends BaseDashboard
 {
-    public function getHeading(): string
+    protected static ?string $navigationLabel = 'Dashboard';
+
+    public function getHeading(): string | \Illuminate\Contracts\Support\Htmlable
     {
         return '';
     }
 
-    public function getTitle(): string
+    public function getTitle(): string | \Illuminate\Contracts\Support\Htmlable
     {
-        return '';
+        return 'Dashboard';
     }
 }

@@ -13,6 +13,8 @@ use Carbon\Carbon;
 
 class OwnerStatsWidget extends BaseWidget
 {
+    protected static bool $isDiscovered = false;
+
     protected static ?int $sort = 1;
 
     protected function getStats(): array
