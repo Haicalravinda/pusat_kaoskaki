@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan Penjualan - SDM Pusat Kaos Kaki</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <style>
         /* Base Styles */
         body {
@@ -25,8 +27,16 @@
             height: 6px;
             margin: -40px -40px 30px -40px;
         }
-        .top-accent-navy { flex: 3; background: #1E3A5F; }
-        .top-accent-gold { flex: 1; background: #F59E0B; }
+
+        .top-accent-navy {
+            flex: 3;
+            background: #1E3A5F;
+        }
+
+        .top-accent-gold {
+            flex: 1;
+            background: #F59E0B;
+        }
 
         .header {
             display: flex;
@@ -187,11 +197,30 @@
             text-align: center;
         }
 
-        .badge-success { background: #E6F4EA; color: #137333; }
-        .badge-warning { background: #FEF7E0; color: #B06000; }
-        .badge-danger { background: #FCE8E6; color: #C5221F; }
-        .badge-info { background: #E8F0FE; color: #1A73E8; }
-        .badge-primary { background: #F3E8FF; color: #6B21A8; }
+        .badge-success {
+            background: #E6F4EA;
+            color: #137333;
+        }
+
+        .badge-warning {
+            background: #FEF7E0;
+            color: #B06000;
+        }
+
+        .badge-danger {
+            background: #FCE8E6;
+            color: #C5221F;
+        }
+
+        .badge-info {
+            background: #E8F0FE;
+            color: #1A73E8;
+        }
+
+        .badge-primary {
+            background: #F3E8FF;
+            color: #6B21A8;
+        }
 
         /* Document Sign-off section */
         .sign-off-container {
@@ -242,15 +271,18 @@
             body {
                 padding: 0;
             }
+
             .top-accent {
                 margin: 0 0 30px 0;
             }
+
             .no-print {
                 display: none;
             }
         }
     </style>
 </head>
+
 <body>
     <!-- Top Accent Bar -->
     <div class="top-accent">
@@ -270,9 +302,9 @@
         <div class="report-meta">
             <h2>Laporan Penjualan</h2>
             <p>
-                Periode: 
+                Periode:
                 @if($startDate || $endDate)
-                    {{ $startDate ? \Carbon\Carbon::parse($startDate)->format('d/m/Y') : 'Awal' }} - 
+                    {{ $startDate ? \Carbon\Carbon::parse($startDate)->format('d/m/Y') : 'Awal' }} -
                     {{ $endDate ? \Carbon\Carbon::parse($endDate)->format('d/m/Y') : 'Akhir' }}
                 @else
                     Semua Transaksi
@@ -316,19 +348,23 @@
                     <td style="font-weight: 500;">{{ $order->created_at->format('d M Y H:i') }}</td>
                     <td>
                         <strong style="color: #0f172a; font-size: 11.5px;">{{ $order->customer_name }}</strong><br>
-                        <span style="font-size: 10px; color: #64748b; font-weight: 500;">📞 {{ $order->customer_phone }}</span>
+                        <span style="font-size: 10px; color: #64748b; font-weight: 500;">📞
+                            {{ $order->customer_phone }}</span>
                     </td>
                     <td>
                         @foreach($order->items as $item)
                             <div style="font-size: 10.5px; font-weight: 500; margin-bottom: 2px; color: #475569;">
-                                • {{ $item->product->name ?? 'N/A' }} 
+                                • {{ $item->product->name ?? 'N/A' }}
                                 <span style="font-weight: 700; color: #1E3A5F;">({{ $item->quantity }} Pcs)</span>
                             </div>
                         @endforeach
                     </td>
-                    <td style="font-weight: 700; color: #0f172a; font-size: 11px;">Rp {{ number_format($order->total_price, 0, ',', '.') }}</td>
+                    <td style="font-weight: 700; color: #0f172a; font-size: 11px;">Rp
+                        {{ number_format($order->total_price, 0, ',', '.') }}
+                    </td>
                     <td>
-                        <span class="status-badge {{ $order->payment_status === 'paid' ? 'badge-success' : ($order->payment_status === 'unpaid' ? 'badge-danger' : 'badge-warning') }}">
+                        <span
+                            class="status-badge {{ $order->payment_status === 'paid' ? 'badge-success' : ($order->payment_status === 'unpaid' ? 'badge-danger' : 'badge-warning') }}">
                             {{ $order->payment_status === 'paid' ? 'Paid / Lunas' : ($order->payment_status === 'unpaid' ? 'Unpaid / Belum' : $order->payment_status_label) }}
                         </span>
                     </td>
@@ -348,7 +384,7 @@
         <div class="signature-box">
             <p class="role">Owner / Direktur Utama</p>
             <div class="line"></div>
-            <p class="name">Haical Ravinda Rassya</p>
+            <p class="name">Owner SDM Pusat Kaos Kaki</p>
         </div>
     </div>
 
@@ -365,4 +401,5 @@
         });
     </script>
 </body>
+
 </html>
