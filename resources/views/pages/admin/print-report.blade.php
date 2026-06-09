@@ -384,7 +384,7 @@
         <div class="signature-box">
             <p class="role">Owner / Direktur Utama</p>
             <div class="line"></div>
-            <p class="name">Owner SDM Pusat Kaos Kaki</p>
+            <p class="name">Shintia dewi mulyanie</p>
         </div>
     </div>
 
