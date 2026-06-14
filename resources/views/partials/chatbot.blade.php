@@ -129,7 +129,7 @@
 
             <div 
                 x-show="state === 'checkout'"
-                class="bg-white p-6 rounded-3xl border border-slate-100 shadow-[0_15px_40px_rgba(0,0,0,0.06)] space-y-4.5 reveal-up"
+                class="bg-white p-6 rounded-3xl border border-slate-100 shadow-[0_15px_40px_rgba(0,0,0,0.06)] space-y-4.5"
             >
                 <div class="flex justify-between items-center pb-2.5 border-b border-slate-100">
                     <h4 class="text-xs md:text-sm font-extrabold text-slate-800 uppercase tracking-wider font-display">Form Pemesanan Cepat</h4>
@@ -184,7 +184,7 @@
             <!-- Virtual Bank Transfer / Simulation Payment Gateway (Shown when state is 'mock_payment') -->
             <div 
                 x-show="state === 'mock_payment'"
-                class="bg-[#0b1329] text-white p-6 rounded-[2rem] border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] space-y-4.5 reveal-up"
+                class="bg-[#0b1329] text-white p-6 rounded-[2rem] border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.4)] space-y-4.5"
             >
                 <div class="text-center space-y-2">
                     <span class="inline-block text-[10px] font-black uppercase tracking-[0.25em] bg-[#00C9FF]/20 text-[#00C9FF] px-3.5 py-1.5 rounded-full border border-[#00C9FF]/25 shadow-inner">Midtrans Sandbox Simulator</span>

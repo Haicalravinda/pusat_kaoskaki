@@ -82,6 +82,14 @@ class User extends Authenticatable implements FilamentUser
     }
 
     /**
+     * Get all cart items belonging to this user.
+     */
+    public function carts()
+    {
+        return $this->hasMany(Cart::class);
+    }
+
+    /**
      * Determine if the user can access the Filament panel.
      */
     public function canAccessPanel(Panel $panel): bool

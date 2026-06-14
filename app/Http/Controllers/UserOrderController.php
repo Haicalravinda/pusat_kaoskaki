@@ -18,7 +18,19 @@ class UserOrderController extends Controller
             ->latest()
             ->get();
 
-        return view('pages.my-orders', compact('orders'));
+        $cartRecords = \App\Models\Cart::where('user_id', Auth::id())->with('product')->get();
+        $cart = [];
+        foreach ($cartRecords as $record) {
+            $cart[$record->product_id] = [
+                'name' => $record->product->name,
+                'price' => $record->product->price,
+                'quantity' => $record->quantity,
+                'image' => $record->product->image,
+                'notes' => $record->notes,
+            ];
+        }
+
+        return view('pages.my-orders', compact('orders', 'cart'));
     }
 
     /**

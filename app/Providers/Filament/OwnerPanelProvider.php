@@ -30,7 +30,6 @@ class OwnerPanelProvider extends PanelProvider
             ->brandName('SDM Pusat Kaos Kaki — Owner')
             ->font('Outfit')
             ->sidebarCollapsibleOnDesktop()
-            ->databaseNotifications()
             ->colors([
                 'primary' => Color::Amber,
                 'gray' => Color::Slate,

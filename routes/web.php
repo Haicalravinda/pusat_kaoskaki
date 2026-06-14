@@ -56,6 +56,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/api/user/notifications',           [UserOrderController::class, 'getNotifications'])->name('user.notifications');
     Route::post('/api/user/notifications/read-all', [UserOrderController::class, 'markAllRead'])->name('user.notifications.readAll');
     Route::post('/api/user/notifications/{id}/read',[UserOrderController::class, 'markRead'])->name('user.notifications.read');
+
+    // Cart System
+    Route::post('/cart/add', [App\Http\Controllers\CartController::class, 'addToCart'])->name('cart.add');
+    Route::post('/cart/update', [App\Http\Controllers\CartController::class, 'updateCart'])->name('cart.update');
+    Route::post('/cart/remove/{productId}', [App\Http\Controllers\CartController::class, 'removeFromCart'])->name('cart.remove');
+    Route::post('/cart/checkout', [App\Http\Controllers\CartController::class, 'checkout'])->name('cart.checkout');
 });
 
 // ─── Checkout API (no auth middleware - handled in controller) ─────────────────

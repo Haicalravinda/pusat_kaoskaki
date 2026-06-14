@@ -110,8 +110,11 @@
             </a>
 
             @auth
-            <a href="{{ route('user.orders') }}" class="hover:text-blue-brand transition-all relative group py-1.5 {{ request()->routeIs('user.orders*') ? 'text-blue-brand' : '' }}">
+            <a href="{{ route('user.orders') }}" class="hover:text-blue-brand transition-all relative group py-1.5 {{ request()->routeIs('user.orders*') ? 'text-blue-brand' : '' }} inline-flex items-center gap-1">
                 Pesanan Saya
+                @if(($cartCount = Auth::user()->carts()->count()) > 0)
+                    <span class="bg-blue-brand text-white text-[8px] font-black px-1.5 py-0.5 rounded-full leading-none">{{ $cartCount }}</span>
+                @endif
                 <span class="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-blue-brand transition-all duration-300 rounded-full {{ request()->routeIs('user.orders*') ? 'w-full' : 'group-hover:w-full' }}"></span>
             </a>
             @endauth
@@ -253,7 +256,12 @@
             <a wire:navigate href="{{ route('reseller') }}" @click="mobileOpen=false" class="py-2.5 px-3 rounded-lg text-slate-600 hover:text-blue-brand hover:bg-blue-50 {{ request()->routeIs('reseller') ? 'text-blue-brand bg-blue-50' : '' }}">Reseller</a>
 
             @auth
-            <a href="{{ route('user.orders') }}" @click="mobileOpen=false" class="py-2.5 px-3 rounded-lg text-slate-600 hover:text-blue-brand hover:bg-blue-50 {{ request()->routeIs('user.orders*') ? 'text-blue-brand bg-blue-50' : '' }}">Pesanan Saya</a>
+            <a href="{{ route('user.orders') }}" @click="mobileOpen=false" class="py-2.5 px-3 rounded-lg text-slate-600 hover:text-blue-brand hover:bg-blue-50 {{ request()->routeIs('user.orders*') ? 'text-blue-brand bg-blue-50' : '' }} flex items-center justify-between">
+                <span>Pesanan Saya</span>
+                @if(($cartCount = Auth::user()->carts()->count()) > 0)
+                    <span class="bg-blue-brand text-white text-[9px] font-black px-2 py-0.5 rounded-full">{{ $cartCount }}</span>
+                @endif
+            </a>
             <form method="POST" action="{{ route('user.logout') }}" class="w-full">
                 @csrf
                 <button type="submit" class="w-full text-left py-2.5 px-3 rounded-lg text-rose-600 hover:bg-rose-50 transition-all font-semibold uppercase tracking-wider">Keluar</button>

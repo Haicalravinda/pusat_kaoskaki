@@ -140,11 +140,18 @@
                             <input type="text" x-model="notes" class="w-full bg-slate-50/50 border border-slate-200/80 rounded-xl px-4 py-3.5 text-xs md:text-sm font-semibold text-slate-800 outline-none focus:border-blue-600 focus:bg-white focus:ring-1 focus:ring-blue-600/20 transition-all placeholder-slate-400" placeholder="Contoh: Titip tetangga sebelah rumah / packing kayu">
                         </div>
 
-                        <!-- Submit Button -->
-                        <button type="submit" :disabled="loading" class="w-full mt-6 py-4 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-2xl text-xs md:text-sm font-bold uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 active:scale-98">
-                            <svg class="w-5 h-5 animate-spin" x-show="loading" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-                            <span x-text="loading ? 'Memproses Pesanan...' : 'Lanjutkan Ke Pembayaran'"></span>
-                        </button>
+                        <!-- Action Buttons -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                            <button type="submit" :disabled="loading" class="w-full py-4 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-2xl text-xs md:text-sm font-bold uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 active:scale-98">
+                                <svg class="w-5 h-5 animate-spin" x-show="loading" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                                <span x-text="loading ? 'Memproses...' : 'Lanjutkan Ke Pembayaran'"></span>
+                            </button>
+
+                            <button type="button" @click="addToCart()" :disabled="cartLoading" class="w-full py-4 bg-slate-100 hover:bg-slate-200 disabled:opacity-50 text-slate-700 rounded-2xl text-xs md:text-sm font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 active:scale-98">
+                                <svg class="w-5 h-5 animate-spin" x-show="cartLoading" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                                <span>Tambah Ke Keranjang</span>
+                            </button>
+                        </div>
                     </form>
                 </div>
 
@@ -260,6 +267,7 @@
         return {
             state: 'form', // 'form', 'mock_payment', 'success'
             loading: false,
+            cartLoading: false,
             
             name: '{{ Auth::user()->name }}',
             phone: '{{ Auth::user()->phone ?? '' }}',
@@ -270,6 +278,43 @@
             // Transaction Data
             orderId: null,
             totalPrice: 0,
+
+            addToCart() {
+                if (this.qty < 1) {
+                    alert('Kuantitas pesanan minimal adalah 1 pcs!');
+                    return;
+                }
+                
+                this.cartLoading = true;
+
+                fetch('{{ route('cart.add') }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify({
+                        product_id: {{ $product->id }},
+                        quantity: this.qty,
+                        notes: this.notes
+                    })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    this.cartLoading = false;
+                    
+                    if (data.success) {
+                        alert(data.message);
+                        window.location.href = '{{ route('user.orders') }}';
+                    } else {
+                        alert(data.message || 'Gagal menambahkan ke keranjang.');
+                    }
+                })
+                .catch(err => {
+                    this.cartLoading = false;
+                    alert('Gagal tersambung ke server. Silakan periksa koneksi internet Anda.');
+                });
+            },
 
             submitForm() {
                 if (this.qty < 1) {

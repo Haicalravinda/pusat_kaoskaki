@@ -32,7 +32,6 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('SDM Pusat Kaos Kaki')
             ->font('Outfit')
             ->sidebarCollapsibleOnDesktop()
-            ->databaseNotifications()
             ->colors([
                 'primary' => \Filament\Support\Colors\Color::hex('#1E3A5F'), // Navy Blue - brand color
                 'gray' => \Filament\Support\Colors\Color::Slate,

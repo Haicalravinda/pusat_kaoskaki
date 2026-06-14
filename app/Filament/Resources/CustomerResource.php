@@ -16,6 +16,11 @@ class CustomerResource extends Resource
 {
     protected static ?string $model = User::class;
 
+    public static function canCreate(): bool
+    {
+        return false;
+    }
+
     protected static ?string $navigationIcon = 'heroicon-o-users';
 
     protected static ?string $label = 'Data Pelanggan';

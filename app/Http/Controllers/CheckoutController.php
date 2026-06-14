@@ -134,6 +134,7 @@ class CheckoutController extends Controller
                 }
             } catch (\Exception $e) {
                 Log::error('Midtrans Request Failed: ' . $e->getMessage());
+                $order->refresh();
             }
         }
 
