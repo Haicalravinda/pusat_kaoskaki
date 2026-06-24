@@ -11,8 +11,16 @@ class Product extends Model
     use HasFactory;
 
     protected $fillable = [
-        'category_id', 'name', 'slug', 'description', 'price', 
-        'image', 'is_available', 'roast_level', 'stock', 'stock_unit'
+        'category_id',
+        'name',
+        'slug',
+        'description',
+        'price',
+        'image',
+        'is_available',
+        'size',
+        'stock',
+        'stock_unit'
     ];
 
     protected $casts = [

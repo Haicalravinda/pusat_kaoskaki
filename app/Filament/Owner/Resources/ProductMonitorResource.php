@@ -37,7 +37,7 @@ class ProductMonitorResource extends Resource
                         Forms\Components\TextInput::make('price')->label('Harga')->prefix('Rp')->disabled(),
                         Forms\Components\TextInput::make('stock')->label('Stok')->disabled(),
                         Forms\Components\TextInput::make('stock_unit')->label('Satuan')->disabled(),
-                        Forms\Components\TextInput::make('roast_level')->label('Ukuran/Varian')->disabled(),
+                        Forms\Components\TextInput::make('size')->label('Ukuran/Varian')->disabled(),
                         Forms\Components\Toggle::make('is_available')->label('Tersedia')->disabled(),
                         Forms\Components\Textarea::make('description')->label('Deskripsi')->disabled()->columnSpanFull(),
                     ])->columns(2),
@@ -59,22 +59,22 @@ class ProductMonitorResource extends Resource
                     ->searchable()
                     ->sortable()
                     ->weight('bold')
-                    ->description(fn (Product $record): string => $record->category->name ?? '-'),
+                    ->description(fn(Product $record): string => $record->category->name ?? '-'),
                 Tables\Columns\TextColumn::make('price')
                     ->label('Harga')
                     ->money('IDR')
                     ->sortable(),
                 Tables\Columns\TextColumn::make('stock')
                     ->label('Stok')
-                    ->formatStateUsing(fn ($state, Product $record): string => "{$state} {$record->stock_unit}")
+                    ->formatStateUsing(fn($state, Product $record): string => "{$state} {$record->stock_unit}")
                     ->badge()
-                    ->color(fn (int $state): string => match (true) {
+                    ->color(fn(int $state): string => match (true) {
                         $state <= 10 => 'danger',
                         $state <= 20 => 'warning',
                         default => 'success',
                     })
                     ->sortable(),
-                Tables\Columns\TextColumn::make('roast_level')
+                Tables\Columns\TextColumn::make('size')
                     ->label('Ukuran')
                     ->badge()
                     ->color('gray')
@@ -92,7 +92,7 @@ class ProductMonitorResource extends Resource
                     ->label('Status Ketersediaan'),
                 Tables\Filters\Filter::make('low_stock')
                     ->label('Stok Menipis (≤10)')
-                    ->query(fn ($query) => $query->where('stock', '<=', 10))
+                    ->query(fn($query) => $query->where('stock', '<=', 10))
                     ->toggle(),
             ])
             ->actions([

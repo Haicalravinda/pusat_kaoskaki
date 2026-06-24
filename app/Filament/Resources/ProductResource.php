@@ -18,7 +18,7 @@ class ProductResource extends Resource
     protected static ?string $model = Product::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-cube';
-    
+
     protected static ?string $navigationGroup = 'Manajemen Produk';
 
     protected static ?string $label = 'Produk Kaos Kaki';
@@ -40,7 +40,7 @@ class ProductResource extends Resource
                             ->required()
                             ->maxLength(255)
                             ->live(onBlur: true)
-                            ->afterStateUpdated(fn ($state, Forms\Set $set) => $set('slug', \Illuminate\Support\Str::slug($state))),
+                            ->afterStateUpdated(fn($state, Forms\Set $set) => $set('slug', \Illuminate\Support\Str::slug($state))),
                         Forms\Components\TextInput::make('slug')
                             ->disabled()
                             ->dehydrated()
@@ -49,12 +49,12 @@ class ProductResource extends Resource
                             ->label('Harga Jual')
                             ->required()
                             ->prefix('Rp')
-                            ->formatStateUsing(fn ($state) => $state !== null ? number_format((float) $state, 0, ',', '.') : null)
-                            ->dehydrateStateUsing(fn ($state) => $state !== null && $state !== '' ? (float) preg_replace('/[^\d]/', '', $state) : null)
+                            ->formatStateUsing(fn($state) => $state !== null ? number_format((float) $state, 0, ',', '.') : null)
+                            ->dehydrateStateUsing(fn($state) => $state !== null && $state !== '' ? (float) preg_replace('/[^\d]/', '', $state) : null)
                             ->extraInputAttributes([
                                 'x-mask:dynamic' => '$money($input, \',\', \'.\', 0)',
                             ]),
-                        Forms\Components\TextInput::make('roast_level')
+                        Forms\Components\TextInput::make('size')
                             ->label('Ukuran / Varian')
                             ->placeholder('e.g. All Size, S-M, L-XL'),
                         Forms\Components\Toggle::make('is_available')
@@ -100,7 +100,7 @@ class ProductResource extends Resource
                 Tables\Columns\TextColumn::make('name')
                     ->label('Nama Produk')
                     ->searchable()
-                    ->description(fn (Product $record): string => $record->category->name),
+                    ->description(fn(Product $record): string => $record->category->name),
                 Tables\Columns\TextColumn::make('price')
                     ->label('Harga')
                     ->money('IDR')
@@ -108,9 +108,9 @@ class ProductResource extends Resource
                     ->weight('bold'),
                 Tables\Columns\TextColumn::make('stock')
                     ->label('Stok')
-                    ->formatStateUsing(fn ($state, Product $record): string => "{$state} {$record->stock_unit}")
+                    ->formatStateUsing(fn($state, Product $record): string => "{$state} {$record->stock_unit}")
                     ->badge()
-                    ->color(fn (int $state): string => match (true) {
+                    ->color(fn(int $state): string => match (true) {
                         $state <= 10 => 'danger',
                         $state <= 20 => 'warning',
                         default => 'success',
@@ -119,7 +119,7 @@ class ProductResource extends Resource
                 Tables\Columns\IconColumn::make('is_available')
                     ->label('Ready?')
                     ->boolean(),
-                Tables\Columns\TextColumn::make('roast_level')
+                Tables\Columns\TextColumn::make('size')
                     ->label('Ukuran')
                     ->badge()
                     ->color('gray'),
