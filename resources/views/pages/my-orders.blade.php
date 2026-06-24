@@ -38,7 +38,7 @@
                     <div class="grid lg:grid-cols-12 gap-8 items-start">
                         <!-- Cart Items (Col Span 7) -->
                         <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/50 shadow-[0_4px_25px_rgba(15,23,42,0.02)] p-6 space-y-6">
-                            <template x-for="(item, productId) in cartItems" :key="productId">
+                            <template x-for="(item, cartId) in cartItems" :key="cartId">
                                 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-100 last:border-0 last:pb-0 transition-all">
                                     <div class="flex items-center gap-4">
                                         <!-- Product Image -->
@@ -57,9 +57,14 @@
                                         <div class="space-y-1">
                                             <h4 class="font-extrabold text-slate-800 text-sm leading-snug" x-text="item.name"></h4>
                                             <p class="text-xs font-bold text-blue-brand" x-text="'Rp ' + Number(item.price).toLocaleString('id-ID')"></p>
-                                            <template x-if="item.notes">
-                                                <p class="text-[10px] text-slate-400 bg-slate-50 px-2 py-1 rounded inline-block" x-text="'Catatan: ' + item.notes"></p>
-                                            </template>
+                                            <div class="flex flex-wrap gap-1">
+                                                <template x-if="item.size">
+                                                    <p class="text-[10px] text-slate-500 bg-slate-100/80 px-2 py-0.5 rounded font-bold" x-text="'Size: ' + item.size"></p>
+                                                </template>
+                                                <template x-if="item.notes">
+                                                    <p class="text-[10px] text-slate-400 bg-slate-50 px-2 py-0.5 rounded" x-text="'Catatan: ' + item.notes"></p>
+                                                </template>
+                                            </div>
                                         </div>
                                     </div>
 
@@ -67,13 +72,13 @@
                                     <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-start border-t sm:border-t-0 pt-4 sm:pt-0 border-slate-50">
                                         <!-- Quantity controls -->
                                         <div class="flex items-center border border-slate-200/80 rounded-xl overflow-hidden bg-slate-50 shadow-sm">
-                                            <button type="button" @click="updateQty(productId, item.quantity - 1)" class="w-8 h-8 flex items-center justify-center hover:bg-slate-100 transition-colors text-slate-500 font-extrabold cursor-pointer">-</button>
+                                            <button type="button" @click="updateQty(cartId, item.quantity - 1)" class="w-8 h-8 flex items-center justify-center hover:bg-slate-100 transition-colors text-slate-500 font-extrabold cursor-pointer">-</button>
                                             <span class="px-3 text-xs font-black text-slate-800" x-text="item.quantity"></span>
-                                            <button type="button" @click="updateQty(productId, item.quantity + 1)" class="w-8 h-8 flex items-center justify-center hover:bg-slate-100 transition-colors text-slate-500 font-extrabold cursor-pointer">+</button>
+                                            <button type="button" @click="updateQty(cartId, item.quantity + 1)" class="w-8 h-8 flex items-center justify-center hover:bg-slate-100 transition-colors text-slate-500 font-extrabold cursor-pointer">+</button>
                                         </div>
 
                                         <!-- Remove button -->
-                                        <button type="button" @click="removeItem(productId)" class="text-rose-500 hover:text-rose-700 p-2 hover:bg-rose-50/50 rounded-xl transition-colors cursor-pointer" title="Hapus Produk">
+                                        <button type="button" @click="removeItem(cartId)" class="text-rose-500 hover:text-rose-700 p-2 hover:bg-rose-50/50 rounded-xl transition-colors cursor-pointer" title="Hapus Produk">
                                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                                         </button>
                                     </div>
@@ -286,7 +291,13 @@
                                 {{-- Product Details --}}
                                 <div>
                                     <h4 class="font-extrabold text-slate-800 text-sm md:text-base leading-snug">{{ $product->name ?? 'Produk dihapus' }}</h4>
-                                    <p class="text-xs text-slate-400 mt-1">Jumlah: {{ $firstItem->quantity }} pasang &bull; @ Rp {{ number_format($firstItem->price, 0, ',', '.') }}</p>
+                                    <p class="text-xs text-slate-400 mt-1">
+                                        Jumlah: {{ $firstItem->quantity }} pasang 
+                                        @if($firstItem->size)
+                                            &bull; Size: <span class="font-bold text-slate-700">{{ $firstItem->size }}</span>
+                                        @endif
+                                        &bull; @ Rp {{ number_format($firstItem->price, 0, ',', '.') }}
+                                    </p>
                                     @if($order->items->count() > 1)
                                         <span class="inline-block mt-1.5 text-[9px] font-black text-blue-brand px-2 py-0.5 bg-blue-50 rounded-md">+{{ $order->items->count() - 1 }} produk lainnya</span>
                                     @endif
@@ -358,10 +369,10 @@
                 return total;
             },
 
-            updateQty(productId, qty) {
+            updateQty(cartId, qty) {
                 if (qty < 1) return;
                 
-                this.cartItems[productId].quantity = qty;
+                this.cartItems[cartId].quantity = qty;
                 
                 fetch('{{ route('cart.update') }}', {
                     method: 'POST',
@@ -370,7 +381,7 @@
                         'X-CSRF-TOKEN': '{{ csrf_token() }}'
                     },
                     body: JSON.stringify({
-                        product_id: productId,
+                        cart_id: cartId,
                         quantity: qty
                     })
                 })
@@ -386,12 +397,12 @@
                 });
             },
 
-            removeItem(productId) {
+            removeItem(cartId) {
                 if (!confirm('Apakah Anda yakin ingin menghapus produk ini dari keranjang?')) return;
                 
-                delete this.cartItems[productId];
+                delete this.cartItems[cartId];
                 
-                fetch(`/cart/remove/${productId}`, {
+                fetch(`/cart/remove/${cartId}`, {
                     method: 'POST',
                     headers: {
                         'X-CSRF-TOKEN': '{{ csrf_token() }}',

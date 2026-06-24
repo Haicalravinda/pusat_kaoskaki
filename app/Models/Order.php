@@ -10,7 +10,7 @@ class Order extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'cabang_id', 'customer_name', 'customer_phone', 'customer_address',
+        'user_id', 'cabang_id', 'size', 'customer_name', 'customer_phone', 'customer_address',
         'total_price', 'status', 'payment_status', 'payment_method',
         'midtrans_transaction_id', 'snap_token', 'notes'
     ];

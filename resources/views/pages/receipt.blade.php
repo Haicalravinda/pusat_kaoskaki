@@ -352,7 +352,12 @@
                     @foreach($order->items as $item)
                         <tr>
                             <td>
-                                <div class="item-name">{{ $item->product->name ?? 'N/A' }}</div>
+                                <div class="item-name">
+                                    {{ $item->product->name ?? 'N/A' }}
+                                    @if($item->size)
+                                        <span style="font-size: 11px; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-weight: bold; margin-left: 6px; color: #475569;">Size: {{ $item->size }}</span>
+                                    @endif
+                                </div>
                                 <div class="item-qty">Harga per Pcs: Rp {{ number_format($item->price, 0, ',', '.') }}</div>
                             </td>
                             <td style="text-align: center; font-weight: 700; color: #0f172a;">

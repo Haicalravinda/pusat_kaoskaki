@@ -19,11 +19,13 @@ class CartController extends Controller
         $request->validate([
             'product_id' => 'required|exists:products,id',
             'quantity' => 'required|integer|min:1',
+            'size' => 'nullable|string|max:30',
             'notes' => 'nullable|string',
         ]);
 
         $productId = $request->product_id;
         $quantity = $request->quantity;
+        $size = $request->size;
         $notes = $request->notes;
 
         $product = Product::findOrFail($productId);
@@ -37,6 +39,7 @@ class CartController extends Controller
 
         $cartItem = Cart::where('user_id', Auth::id())
             ->where('product_id', $productId)
+            ->where('size', $size)
             ->first();
 
         if ($cartItem) {
@@ -55,6 +58,7 @@ class CartController extends Controller
             Cart::create([
                 'user_id' => Auth::id(),
                 'product_id' => $productId,
+                'size' => $size,
                 'quantity' => $quantity,
                 'notes' => $notes,
             ]);
@@ -72,14 +76,17 @@ class CartController extends Controller
     public function updateCart(Request $request)
     {
         $request->validate([
-            'product_id' => 'required|exists:products,id',
+            'cart_id' => 'required|exists:carts,id',
             'quantity' => 'required|integer|min:1',
         ]);
 
-        $productId = $request->product_id;
+        $cartId = $request->cart_id;
         $quantity = $request->quantity;
 
-        $product = Product::findOrFail($productId);
+        $cartItem = Cart::where('user_id', Auth::id())
+            ->findOrFail($cartId);
+
+        $product = $cartItem->product;
 
         if ($product->stock < $quantity) {
             return response()->json([
@@ -88,14 +95,8 @@ class CartController extends Controller
             ], 422);
         }
 
-        $cartItem = Cart::where('user_id', Auth::id())
-            ->where('product_id', $productId)
-            ->first();
-
-        if ($cartItem) {
-            $cartItem->quantity = $quantity;
-            $cartItem->save();
-        }
+        $cartItem->quantity = $quantity;
+        $cartItem->save();
 
         return response()->json([
             'success' => true,
@@ -104,10 +105,10 @@ class CartController extends Controller
         ]);
     }
 
-    public function removeFromCart($productId)
+    public function removeFromCart($cartId)
     {
         Cart::where('user_id', Auth::id())
-            ->where('product_id', $productId)
+            ->where('id', $cartId)
             ->delete();
 
         $cartCount = Cart::where('user_id', Auth::id())->count();
@@ -157,9 +158,12 @@ class CartController extends Controller
             ], 422);
         }
 
+        $orderSizes = $cartItems->pluck('size')->filter()->unique()->implode(', ');
+
         $order = Order::create([
             'user_id' => Auth::id(),
             'cabang_id' => $cabang->id,
+            'size' => substr($orderSizes, 0, 30) ?: null,
             'customer_name' => $request->customer_name,
             'customer_phone' => $request->customer_phone,
             'customer_address' => $request->customer_address,
@@ -174,6 +178,7 @@ class CartController extends Controller
             OrderItem::create([
                 'order_id' => $order->id,
                 'product_id' => $item->product_id,
+                'size' => $item->size,
                 'quantity' => $item->quantity,
                 'price' => $item->product->price,
                 'notes' => $item->notes,

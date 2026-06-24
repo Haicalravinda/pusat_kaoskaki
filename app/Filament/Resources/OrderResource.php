@@ -65,6 +65,9 @@ class OrderResource extends Resource
                                     ])
                                     ->required()
                                     ->default('unpaid'),
+                                Forms\Components\TextInput::make('size')
+                                    ->label('Ukuran')
+                                    ->maxLength(30),
                                 Forms\Components\Textarea::make('notes')
                                     ->label('Catatan Tambahan')
                                     ->columnSpanFull(),
@@ -93,6 +96,9 @@ class OrderResource extends Resource
                                             ->required()
                                             ->reactive()
                                             ->afterStateUpdated(fn ($state, Forms\Set $set) => $set('price', \App\Models\Product::find($state)?->price ?? 0)),
+                                        Forms\Components\TextInput::make('size')
+                                            ->label('Ukuran')
+                                            ->maxLength(30),
                                         Forms\Components\TextInput::make('quantity')
                                             ->numeric()
                                             ->default(1)
@@ -103,7 +109,7 @@ class OrderResource extends Resource
                                             ->prefix('Rp')
                                             ->required(),
                                     ])
-                                    ->columns(3)
+                                    ->columns(4)
                                     ->columnSpanFull()
                             ])->columnSpanFull()
                     ])
@@ -121,6 +127,11 @@ class OrderResource extends Resource
                 Tables\Columns\TextColumn::make('customer_name')
                     ->label('Nama Pemesan')
                     ->searchable(),
+                Tables\Columns\TextColumn::make('size')
+                    ->label('Ukuran')
+                    ->badge()
+                    ->color('warning')
+                    ->placeholder('-'),
                 Tables\Columns\TextColumn::make('cabang.number')
                     ->label('Cabang')
                     ->badge()

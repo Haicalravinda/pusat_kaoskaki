@@ -58,6 +58,9 @@ class OrderResource extends Resource
                                         'failed' => 'Gagal',
                                     ])
                                     ->disabled(),
+                                Forms\Components\TextInput::make('size')
+                                    ->label('Ukuran')
+                                    ->disabled(),
                                 Forms\Components\Textarea::make('notes')
                                     ->label('Catatan Tambahan')
                                     ->disabled()
@@ -84,6 +87,9 @@ class OrderResource extends Resource
                                         Forms\Components\Select::make('product_id')
                                             ->relationship('product', 'name')
                                             ->disabled(),
+                                        Forms\Components\TextInput::make('size')
+                                            ->label('Ukuran')
+                                            ->disabled(),
                                         Forms\Components\TextInput::make('quantity')
                                             ->numeric()
                                             ->disabled(),
@@ -92,7 +98,7 @@ class OrderResource extends Resource
                                             ->prefix('Rp')
                                             ->disabled(),
                                     ])
-                                    ->columns(3)
+                                    ->columns(4)
                                     ->columnSpanFull()
                             ])->columnSpanFull()
                     ])
@@ -116,6 +122,11 @@ class OrderResource extends Resource
                     ->sortable()
                     ->weight('bold')
                     ->description(fn (Order $record) => $record->customer_phone ? "📞 {$record->customer_phone}" : null),
+                Tables\Columns\TextColumn::make('size')
+                    ->label('Ukuran')
+                    ->badge()
+                    ->color('warning')
+                    ->placeholder('-'),
                 Tables\Columns\TextColumn::make('produk_detail')
                     ->label('Detail Produk')
                     ->html()
@@ -123,7 +134,8 @@ class OrderResource extends Resource
                         return $record->items->map(function ($item) {
                             $productName = $item->product->name ?? 'N/A';
                             $quantity = $item->quantity;
-                            return "<div class='text-sm text-gray-800 dark:text-gray-200 font-medium mb-1'>• {$productName} <span class='text-xs text-amber-600 bg-amber-50 dark:bg-amber-950/30 px-1.5 py-0.5 rounded font-bold inline-block'>{$quantity} Pcs</span></div>";
+                            $sizeBadge = $item->size ? " <span class='text-xs text-blue-600 bg-blue-50 dark:bg-blue-950/30 px-1.5 py-0.5 rounded font-bold inline-block'>Size: {$item->size}</span>" : "";
+                            return "<div class='text-sm text-gray-800 dark:text-gray-200 font-medium mb-1'>• {$productName}{$sizeBadge} <span class='text-xs text-amber-600 bg-amber-50 dark:bg-amber-950/30 px-1.5 py-0.5 rounded font-bold inline-block'>{$quantity} Pcs</span></div>";
                         })->implode('');
                     }),
                 Tables\Columns\TextColumn::make('total_price')
@@ -334,7 +346,8 @@ class OrderResource extends Resource
                                 $itemsArr = [];
                                 $qtyArr = [];
                                 foreach ($order->items as $item) {
-                                    $itemsArr[] = $item->product->name ?? 'N/A';
+                                    $sizeSuffix = $item->size ? " (Size: {$item->size})" : "";
+                                    $itemsArr[] = ($item->product->name ?? 'N/A') . $sizeSuffix;
                                     $qtyArr[] = $item->quantity . ' Pcs';
                                 }
                                 $itemsStr = implode(', ', $itemsArr);
@@ -489,7 +502,8 @@ class OrderResource extends Resource
                                     $itemsArr = [];
                                     $qtyArr = [];
                                     foreach ($order->items as $item) {
-                                        $itemsArr[] = $item->product->name ?? 'N/A';
+                                        $sizeSuffix = $item->size ? " (Size: {$item->size})" : "";
+                                        $itemsArr[] = ($item->product->name ?? 'N/A') . $sizeSuffix;
                                         $qtyArr[] = $item->quantity . ' Pcs';
                                     }
                                     $itemsStr = implode(', ', $itemsArr);

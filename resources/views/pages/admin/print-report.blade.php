@@ -355,6 +355,9 @@
                         @foreach($order->items as $item)
                             <div style="font-size: 10.5px; font-weight: 500; margin-bottom: 2px; color: #475569;">
                                 • {{ $item->product->name ?? 'N/A' }}
+                                @if($item->size)
+                                    <span style="font-size: 9.5px; background: #e2e8f0; padding: 1px 4px; border-radius: 3px; font-weight: 700; color: #334155; margin-left: 2px;">{{ $item->size }}</span>
+                                @endif
                                 <span style="font-weight: 700; color: #1E3A5F;">({{ $item->quantity }} Pcs)</span>
                             </div>
                         @endforeach

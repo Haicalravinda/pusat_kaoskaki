@@ -104,7 +104,12 @@
                                     </div>
                                     <div>
                                         <h4 class="font-bold text-xs text-slate-800 leading-tight">{{ $product->name ?? 'Produk Dihapus' }}</h4>
-                                        <p class="text-[10px] text-slate-400 mt-1">@ Rp {{ number_format($item->price, 0, ',', '.') }} &times; {{ $item->quantity }} pasang</p>
+                                        <p class="text-[10px] text-slate-400 mt-1">
+                                            @ Rp {{ number_format($item->price, 0, ',', '.') }} &times; {{ $item->quantity }} pasang
+                                            @if($item->size)
+                                                &bull; Size: <span class="font-semibold text-slate-600">{{ $item->size }}</span>
+                                            @endif
+                                        </p>
                                     </div>
                                 </div>
                                 <span class="font-bold text-xs text-slate-800">Rp {{ number_format($item->price * $item->quantity, 0, ',', '.') }}</span>

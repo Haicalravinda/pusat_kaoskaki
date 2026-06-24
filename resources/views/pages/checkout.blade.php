@@ -5,6 +5,33 @@
 @section('content')
 @include('partials.navbar')
 
+@php
+    $sizes = [];
+    if (!empty($product->size)) {
+        // Try decoding as JSON array (if saved as raw json array)
+        $decoded = json_decode($product->size, true);
+        if (is_array($decoded)) {
+            $sizes = array_map('trim', $decoded);
+        } else {
+            // Otherwise parse with traditional separators
+            if (str_contains($product->size, ',')) {
+                $sizes = array_map('trim', explode(',', $product->size));
+            } else if (str_contains($product->size, '/')) {
+                $sizes = array_map('trim', explode('/', $product->size));
+            } else if (str_contains($product->size, '|')) {
+                $sizes = array_map('trim', explode('|', $product->size));
+            } else {
+                $sizes = [trim($product->size)];
+            }
+        }
+    }
+    // Clean up empty elements and filter
+    $sizes = array_filter($sizes);
+    if (empty($sizes)) {
+        $sizes = ['All Size'];
+    }
+@endphp
+
 <!-- Core Premium Checkout Section -->
 <section class="min-h-screen pt-28 pb-20 bg-slate-50/50 text-slate-800 relative overflow-hidden" x-data="checkoutApp()">
     <!-- Subtle Decorative Background Details -->
@@ -113,17 +140,30 @@
                             <input type="text" x-model="phone" required class="w-full bg-slate-50/50 border border-slate-200/80 rounded-xl px-4 py-3.5 text-xs md:text-sm font-semibold text-slate-800 outline-none focus:border-blue-600 focus:bg-white focus:ring-1 focus:ring-blue-600/20 transition-all placeholder-slate-400" placeholder="08xxxxxxxxxx">
                         </div>
 
-                        <!-- Input Quantity & Branch Info -->
-                        <div class="grid sm:grid-cols-2 gap-5">
+                        <!-- Input Quantity, Size & Branch Info -->
+                        <div class="grid sm:grid-cols-3 gap-5">
                             <div class="space-y-2">
                                 <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest">Jumlah Order (Pcs)</label>
                                 <input type="number" x-model.number="qty" min="1" required class="w-full bg-slate-50/50 border border-slate-200/80 rounded-xl px-4 py-3.5 text-xs md:text-sm font-black text-slate-800 outline-none focus:border-blue-600 focus:bg-white focus:ring-1 focus:ring-blue-600/20 transition-all">
                             </div>
                             <div class="space-y-2">
+                                <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest">Pilih Ukuran (Size)</label>
+                                <div class="relative">
+                                    <select x-model="selectedSize" class="w-full bg-slate-50/50 border border-slate-200/80 rounded-xl px-4 py-3.5 text-xs md:text-sm font-bold text-slate-800 outline-none focus:border-blue-600 focus:bg-white focus:ring-1 focus:ring-blue-600/20 transition-all appearance-none">
+                                        @foreach($sizes as $size)
+                                            <option value="{{ $size }}">{{ $size }}</option>
+                                        @endforeach
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                                        <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
                                 <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest">Cabang Pengirim</label>
                                 <div class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3.5 text-xs md:text-sm font-bold text-slate-600 flex items-center justify-between">
-                                    <span>Tangerang (Pusat & Gudang Utama)</span>
-                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                    <span class="truncate">Tangerang (Pusat)</span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0 ml-2"></span>
                                 </div>
                             </div>
                         </div>
@@ -241,6 +281,10 @@
                             <span class="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Jumlah</span>
                             <span class="font-bold text-slate-800 text-xs" x-text="qty + ' Pcs'"></span>
                         </div>
+                        <div class="flex justify-between items-center text-xs" x-show="selectedSize">
+                            <span class="text-slate-400 font-bold uppercase tracking-wider text-[9px]">Ukuran</span>
+                            <span class="font-bold text-slate-800 text-xs" x-text="selectedSize"></span>
+                        </div>
                         <div class="border-t border-slate-200/60 pt-3.5 flex justify-between items-center text-xs">
                             <span class="text-slate-500 uppercase tracking-wider font-extrabold text-[9px]">Total Terbayar</span>
                             <span class="text-base font-black text-blue-600" x-text="'Rp ' + Number(totalPrice).toLocaleString('id-ID')"></span>
@@ -272,6 +316,7 @@
             name: '{{ Auth::user()->name }}',
             phone: '{{ Auth::user()->phone ?? '' }}',
             qty: 1,
+            selectedSize: '{{ $sizes[0] ?? "All Size" }}',
             address: '{{ Auth::user()->orders()->latest()->first()?->customer_address ?? '' }}',
             notes: '',
 
@@ -296,6 +341,7 @@
                     body: JSON.stringify({
                         product_id: {{ $product->id }},
                         quantity: this.qty,
+                        size: this.selectedSize,
                         notes: this.notes
                     })
                 })
@@ -334,6 +380,7 @@
                     body: JSON.stringify({
                         product_id: {{ $product->id }},
                         quantity: this.qty,
+                        size: this.selectedSize,
                         customer_name: this.name,
                         customer_phone: this.phone,
                         customer_address: this.address,

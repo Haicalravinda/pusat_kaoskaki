@@ -158,7 +158,8 @@ class AdminReportController extends Controller
                 $itemsArr = [];
                 $qtyArr = [];
                 foreach ($order->items as $item) {
-                    $itemsArr[] = $item->product->name ?? 'N/A';
+                    $sizeSuffix = $item->size ? " (Size: {$item->size})" : "";
+                    $itemsArr[] = ($item->product->name ?? 'N/A') . $sizeSuffix;
                     $qtyArr[] = $item->quantity . ' Pcs';
                 }
                 $itemsStr = implode(', ', $itemsArr);

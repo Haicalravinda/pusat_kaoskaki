@@ -17,6 +17,7 @@ class CheckoutController extends Controller
         $request->validate([
             'product_id' => 'required|exists:products,id',
             'quantity' => 'required|integer|min:1',
+            'size' => 'nullable|string|max:30',
             'customer_name' => 'required|string|max:255',
             'customer_phone' => 'required|string|max:20',
             'customer_address' => 'required|string',
@@ -47,6 +48,7 @@ class CheckoutController extends Controller
         $order = Order::create([
             'user_id' => \Illuminate\Support\Facades\Auth::id(), // Link to logged-in user
             'cabang_id' => $cabang->id,
+            'size' => $request->size,
             'customer_name' => $request->customer_name,
             'customer_phone' => $request->customer_phone,
             'customer_address' => $request->customer_address,
@@ -61,6 +63,7 @@ class CheckoutController extends Controller
         OrderItem::create([
             'order_id' => $order->id,
             'product_id' => $product->id,
+            'size' => $request->size,
             'quantity' => $request->quantity,
             'price' => $product->price,
             'notes' => $request->notes,

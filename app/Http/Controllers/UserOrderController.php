@@ -21,9 +21,12 @@ class UserOrderController extends Controller
         $cartRecords = \App\Models\Cart::where('user_id', Auth::id())->with('product')->get();
         $cart = [];
         foreach ($cartRecords as $record) {
-            $cart[$record->product_id] = [
+            $cart[$record->id] = [
+                'id' => $record->id,
+                'product_id' => $record->product_id,
                 'name' => $record->product->name,
                 'price' => $record->product->price,
+                'size' => $record->size,
                 'quantity' => $record->quantity,
                 'image' => $record->product->image,
                 'notes' => $record->notes,

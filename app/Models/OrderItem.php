@@ -9,7 +9,7 @@ class OrderItem extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['order_id', 'product_id', 'quantity', 'price', 'notes'];
+    protected $fillable = ['order_id', 'product_id', 'size', 'quantity', 'price', 'notes'];
 
     protected $casts = [
         'price' => 'decimal:2',

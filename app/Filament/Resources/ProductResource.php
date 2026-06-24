@@ -54,9 +54,10 @@ class ProductResource extends Resource
                             ->extraInputAttributes([
                                 'x-mask:dynamic' => '$money($input, \',\', \'.\', 0)',
                             ]),
-                        Forms\Components\TextInput::make('size')
+                        Forms\Components\TagsInput::make('size')
                             ->label('Ukuran / Varian')
-                            ->placeholder('e.g. All Size, S-M, L-XL'),
+                            ->placeholder('Tambah ukuran (cth: S, M, L)')
+                            ->separator(','),
                         Forms\Components\Toggle::make('is_available')
                             ->label('Tersedia')
                             ->required()
@@ -122,6 +123,7 @@ class ProductResource extends Resource
                 Tables\Columns\TextColumn::make('size')
                     ->label('Ukuran')
                     ->badge()
+                    ->separator(',')
                     ->color('gray'),
             ])
             ->filters([
