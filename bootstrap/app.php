@@ -12,12 +12,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->redirectGuestsTo(function (\Illuminate\Http\Request $request) {
-            if ($request->is('admin*')) {
-                return route('filament.admin.auth.login');
-            }
-            return route('user.login');
-        });
+        $middleware->redirectGuestsTo(fn () => route('user.login'));
         $middleware->validateCsrfTokens(except: [
             'api/midtrans/callback',
             'api/checkout',

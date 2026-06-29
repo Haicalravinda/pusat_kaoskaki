@@ -28,13 +28,17 @@ Route::get('/produk', function () {
 
 Route::get('/galeri',    fn () => view('pages.gallery'))->name('gallery');
 Route::get('/reseller',  fn () => view('pages.reseller'))->name('reseller');
+Route::get('/menu-jamu', fn () => view('pages.menu-jamu'))->name('menu.jamu');
 Route::redirect('/kontak', '/tentang-kami#contact')->name('contact');
 
-// ─── User Auth (Guest only) ────────────────────────────────────────────────────
+// ─── User Auth (Login - handles all roles) ─────────────────────────────────────
+
+Route::get('/login',    [UserAuthController::class, 'showLogin'])->name('user.login');
+Route::post('/login',   [UserAuthController::class, 'login']);
+
+// ─── User Auth (Guest only - Register) ─────────────────────────────────────────
 
 Route::middleware('guest')->group(function () {
-    Route::get('/login',    [UserAuthController::class, 'showLogin'])->name('user.login');
-    Route::post('/login',   [UserAuthController::class, 'login']);
     Route::get('/daftar',   [UserAuthController::class, 'showRegister'])->name('user.register');
     Route::post('/daftar',  [UserAuthController::class, 'register']);
 });

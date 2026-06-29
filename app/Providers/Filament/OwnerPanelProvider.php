@@ -26,6 +26,7 @@ class OwnerPanelProvider extends PanelProvider
             ->id('owner')
             ->path('owner')
             ->profile()
+            ->login(\App\Filament\Pages\Auth\CustomLogin::class)
             ->authGuard('admin')
             ->brandName('SDM Pusat Kaos Kaki — Owner')
             ->font('Outfit')

@@ -13,9 +13,9 @@ class UserAuthController extends Controller
 
     public function showLogin()
     {
-        // If already logged in as user, redirect to home
-        if (Auth::check() && Auth::user()->isUser()) {
-            return redirect()->route('home');
+        // If already logged in, redirect based on role
+        if (Auth::check()) {
+            return $this->redirectByRole(Auth::user());
         }
         return view('auth.user-login');
     }
@@ -25,37 +25,79 @@ class UserAuthController extends Controller
         $request->validate([
             'email'    => 'required|email',
             'password' => 'required|string|min:6',
+            'role'     => 'required|in:pelanggan,admin,owner',
         ], [
             'email.required'    => 'Email wajib diisi.',
             'email.email'       => 'Format email tidak valid.',
             'password.required' => 'Password wajib diisi.',
             'password.min'      => 'Password minimal 6 karakter.',
+            'role.required'     => 'Silakan pilih peran login.',
+            'role.in'           => 'Peran login tidak valid.',
         ]);
 
         $credentials = $request->only('email', 'password');
         $remember    = $request->boolean('remember');
+        $selectedRole = $request->input('role');
 
-        // Attempt login
+        // Map form role to database role
+        $roleMap = [
+            'pelanggan' => 'user',
+            'admin'     => 'admin',
+            'owner'     => 'super_admin',
+        ];
+
+        $expectedDbRole = $roleMap[$selectedRole];
+
+        // Attempt login with the web guard (default)
         if (Auth::attempt($credentials, $remember)) {
             $user = Auth::user();
 
-            // Admin should not login through user page
-            if ($user->isAdmin()) {
+            // Check if the user's role matches the selected role
+            if ($user->role !== $expectedDbRole) {
                 Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                $roleLabels = [
+                    'pelanggan' => 'Pelanggan',
+                    'admin'     => 'Admin Staff',
+                    'owner'     => 'Owner Bos',
+                ];
+
                 return back()->withErrors([
-                    'email' => 'Akun admin tidak dapat login melalui halaman ini. Gunakan halaman admin.',
-                ])->withInput($request->only('email'));
+                    'email' => 'Akun ini bukan akun ' . $roleLabels[$selectedRole] . '. Silakan pilih peran yang benar.',
+                ])->withInput($request->only('email', 'role'));
             }
 
             $request->session()->regenerate();
 
-            // Redirect to home
-            return redirect()->route('home')->with('success', 'Selamat datang kembali, ' . $user->name . '! 👋');
+            // If admin or super_admin, also login via the admin guard for Filament access
+            if ($user->isAdmin() || $user->isSuperAdmin()) {
+                Auth::guard('admin')->login($user, $remember);
+            }
+
+            return $this->redirectByRole($user);
         }
 
         return back()->withErrors([
             'email' => 'Email atau password yang Anda masukkan salah.',
-        ])->withInput($request->only('email'));
+        ])->withInput($request->only('email', 'role'));
+    }
+
+    /**
+     * Redirect user based on their role.
+     */
+    private function redirectByRole(User $user)
+    {
+        if ($user->isSuperAdmin()) {
+            return redirect()->to('/owner')->with('success', 'Selamat datang kembali, ' . $user->name . '! 👋');
+        }
+
+        if ($user->isAdmin()) {
+            return redirect()->to('/admin')->with('success', 'Selamat datang kembali, ' . $user->name . '! 👋');
+        }
+
+        return redirect()->route('home')->with('success', 'Selamat datang kembali, ' . $user->name . '! 👋');
     }
 
     // ─── Register ──────────────────────────────────────────────────────────────
@@ -105,6 +147,6 @@ class UserAuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('home')->with('success', 'Anda berhasil keluar.');
+        return redirect()->route('user.login')->with('success', 'Anda berhasil keluar.');
     }
 }
